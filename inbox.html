@@ -1,0 +1,371 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Chats | ENUGU MARKETPLACE</title>
+
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+
+body{
+    font-family:Arial,sans-serif;
+    background:#f4f7fb;
+    color:#172033;
+}
+
+header{
+    background:#0756B5;
+    color:white;
+    padding:17px;
+}
+
+.header-row{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+}
+
+header h2{font-size:18px}
+header a{color:white;text-decoration:none;font-size:14px}
+
+.container{
+    max-width:650px;
+    margin:auto;
+    padding:18px 14px;
+}
+
+.heading{
+    font-size:22px;
+    margin-bottom:17px;
+}
+
+.search{
+    width:100%;
+    padding:14px;
+    border:1px solid #dce3eb;
+    border-radius:12px;
+    font-size:15px;
+    outline:none;
+    margin-bottom:15px;
+    background:white;
+}
+
+.search:focus{border-color:#0756B5}
+
+.chat-item{
+    display:flex;
+    align-items:center;
+    gap:12px;
+    padding:15px 10px;
+    background:white;
+    border-bottom:1px solid #edf0f4;
+    text-decoration:none;
+    color:#172033;
+}
+
+.chat-item:first-child{border-radius:12px 12px 0 0}
+.chat-item:last-child{border-radius:0 0 12px 12px}
+
+.avatar{
+    width:50px;
+    height:50px;
+    border-radius:50%;
+    background:#dceaff;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    font-size:25px;
+    flex-shrink:0;
+}
+
+.details{flex:1;min-width:0}
+
+.name{
+    font-size:15px;
+    font-weight:bold;
+    margin-bottom:6px;
+}
+
+.preview{
+    font-size:13px;
+    color:#718096;
+    white-space:nowrap;
+    overflow:hidden;
+    text-overflow:ellipsis;
+}
+
+.right{
+    display:flex;
+    flex-direction:column;
+    align-items:flex-end;
+    gap:7px;
+    min-width:45px;
+}
+
+.time{
+    font-size:11px;
+    color:#8792a1;
+}
+
+.unread{
+    background:#0756B5;
+    color:white;
+    min-width:20px;
+    height:20px;
+    border-radius:20px;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    font-size:11px;
+    padding:0 5px;
+    font-weight:bold;
+}
+
+.no-results{
+    text-align:center;
+    padding:25px;
+    color:#777;
+    display:none;
+}
+
+.note{
+    font-size:11px;
+    color:#8792a1;
+    text-align:center;
+    margin-top:20px;
+}
+</style>
+</head>
+
+<body>
+
+<header>
+    <div class="header-row">
+        <h2>🛍️ ENUGU MARKETPLACE</h2>
+        <a href="index.html">← Home</a>
+    </div>
+</header>
+
+<div class="container">
+
+    <h2 class="heading">Chats</h2>
+
+    <input
+        type="search"
+        class="search"
+        id="searchInput"
+        placeholder="Search conversations..."
+        oninput="searchChats()"
+    >
+
+    <div id="chatList">
+
+        <a href="messages.html?contact=amaka"
+           class="chat-item"
+           data-id="amaka"
+           data-name="amaka okafor">
+
+            <div class="avatar">👩</div>
+
+            <div class="details">
+                <div class="name">Amaka Okafor</div>
+                <div class="preview">Start a conversation</div>
+            </div>
+
+            <div class="right">
+                <div class="time">Demo</div>
+            </div>
+        </a>
+
+        <a href="messages.html?contact=david"
+           class="chat-item"
+           data-id="david"
+           data-name="david eze">
+
+            <div class="avatar">👨</div>
+
+            <div class="details">
+                <div class="name">David Eze</div>
+                <div class="preview">Start a conversation</div>
+            </div>
+
+            <div class="right">
+                <div class="time">Demo</div>
+            </div>
+        </a>
+
+        <a href="messages.html?contact=grace"
+           class="chat-item"
+           data-id="grace"
+           data-name="grace nwankwo">
+
+            <div class="avatar">👩‍🦱</div>
+
+            <div class="details">
+                <div class="name">Grace Nwankwo</div>
+                <div class="preview">Start a conversation</div>
+            </div>
+
+            <div class="right">
+                <div class="time">Demo</div>
+            </div>
+        </a>
+
+        <a href="messages.html?contact=samuel"
+           class="chat-item"
+           data-id="samuel"
+           data-name="samuel obi">
+
+            <div class="avatar">🧑</div>
+
+            <div class="details">
+                <div class="name">Samuel Obi</div>
+                <div class="preview">Start a conversation</div>
+            </div>
+
+            <div class="right">
+                <div class="time">Demo</div>
+            </div>
+        </a>
+
+    </div>
+
+    <div class="no-results" id="noResults">
+        No conversations found.
+    </div>
+
+    <p class="note">ENUGU MARKETPLACE · Your conversations</p>
+
+</div>
+
+<script>
+
+// Load the latest conversation information
+function loadInbox(){
+
+    const chats = document.querySelectorAll(".chat-item");
+
+    chats.forEach(function(chat){
+
+        const contactId = chat.dataset.id;
+
+        const previewElement = chat.querySelector(".preview");
+        const timeElement = chat.querySelector(".time");
+        const rightElement = chat.querySelector(".right");
+
+        // Each contact has a separate inbox preview
+        const savedData = localStorage.getItem(
+            "enuguChatPreview_" + contactId
+        );
+
+        if(!savedData) return;
+
+        try{
+
+            const data = JSON.parse(savedData);
+
+            previewElement.textContent = data.text || "Start a conversation";
+
+            timeElement.textContent = formatTime(data.time);
+
+            // Remove any previous unread badge
+            const oldBadge = rightElement.querySelector(".unread");
+
+            if(oldBadge) oldBadge.remove();
+
+            // Show unread message count
+            if(data.unread && Number(data.unread) > 0){
+
+                const badge = document.createElement("div");
+
+                badge.className = "unread";
+
+                badge.textContent = data.unread;
+
+                rightElement.appendChild(badge);
+            }
+
+        }catch(error){
+
+            console.log("Could not load inbox preview:", error);
+
+        }
+
+    });
+
+}
+
+
+// Format the message time
+function formatTime(savedTime){
+
+    if(!savedTime) return " ";
+
+    const date = new Date(savedTime);
+
+    if(isNaN(date.getTime())) return " ";
+
+    const now = new Date();
+
+    const sameDay =
+        date.toDateString() === now.toDateString();
+
+    if(sameDay){
+
+        return date.toLocaleTimeString([],{
+            hour:"2-digit",
+            minute:"2-digit"
+        });
+
+    }
+
+    return date.toLocaleDateString([],{
+        day:"numeric",
+        month:"short"
+    });
+
+}
+
+
+// Search conversations
+function searchChats(){
+
+    const search = document
+        .getElementById("searchInput")
+        .value.toLowerCase();
+
+    const chats = document.querySelectorAll(".chat-item");
+
+    let found = 0;
+
+    chats.forEach(function(chat){
+
+        const name = chat.dataset.name;
+
+        if(name.includes(search)){
+
+            chat.style.display = "flex";
+            found++;
+
+        }else{
+
+            chat.style.display = "none";
+
+        }
+
+    });
+
+    document.getElementById("noResults").style.display =
+        found === 0 ? "block" : "none";
+
+}
+
+
+// Load inbox information when the page opens
+loadInbox();
+
+</script>
+
+</body>
+</html>

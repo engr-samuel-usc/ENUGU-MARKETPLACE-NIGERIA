@@ -2,562 +2,469 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-
-<meta name="viewport"
-content="width=device-width, initial-scale=1.0, viewport-fit=cover, interactive-widget=resizes-content">
-
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover, interactive-widget=resizes-content">
 <title>Messages | ENUGU MARKETPLACE</title>
 
 <style>
-* {
-    margin: 0;
-    padding: 0;
-    box-sizing: border-box;
+*{margin:0;padding:0;box-sizing:border-box}
+:root{--blue:#0756B5;--green:#16B967;--visible-height:100dvh}
+
+body{
+font-family:Arial,sans-serif;
+background:#edf3f8;
+color:#172033;
+height:var(--visible-height);
+overflow:hidden
 }
 
-:root {
-    --blue: #0756B5;
-    --green: #16B967;
-    --visible-height: 100dvh;
+.market-header{
+height:52px;
+flex-shrink:0;
+background:var(--blue);
+color:white;
+padding:0 13px;
+display:flex;
+align-items:center;
+justify-content:space-between
 }
 
-body {
-    font-family: Arial, sans-serif;
-    background: #edf3f8;
-    color: #172033;
-    height: var(--visible-height);
-    overflow: hidden;
+.market-logo{font-size:15px;font-weight:bold}
+.market-header a{color:white;text-decoration:none;font-size:14px}
+
+.chat-container{
+width:100%;
+max-width:850px;
+height:calc(var(--visible-height) - 52px);
+margin:auto;
+background:white;
+display:flex;
+flex-direction:column;
+overflow:hidden
 }
 
-/* MARKETPLACE HEADER */
-.market-header {
-    height: 52px;
-    flex-shrink: 0;
-    background: var(--blue);
-    color: white;
-    padding: 0 13px;
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
+.chat-header{
+height:70px;
+flex-shrink:0;
+display:flex;
+align-items:center;
+gap:12px;
+padding:0 14px;
+background:white;
+border-bottom:1px solid #e5eaf0
 }
 
-.market-logo {
-    font-size: 15px;
-    font-weight: bold;
+.back-button{color:var(--blue);text-decoration:none;font-size:27px}
+
+.avatar{
+width:44px;
+height:44px;
+border-radius:50%;
+background:#dceaff;
+display:flex;
+justify-content:center;
+align-items:center;
+font-size:24px;
+flex-shrink:0
 }
 
-.market-header a {
-    color: white;
-    text-decoration: none;
-    font-size: 14px;
+.contact-details{flex:1}
+.chat-name{font-weight:bold;font-size:16px}
+.chat-status{color:#168b50;font-size:12px;margin-top:5px}
+
+.messages{
+flex:1;
+min-height:0;
+overflow-y:auto;
+overscroll-behavior:contain;
+padding:14px;
+display:flex;
+flex-direction:column;
+gap:11px;
+background-color:#edf3f8;
+background-image:radial-gradient(#dce5ee .7px,transparent .7px);
+background-size:18px 18px
 }
 
-/* MAIN CHAT */
-.chat-container {
-    width: 100%;
-    max-width: 850px;
-    height: calc(var(--visible-height) - 52px);
-    margin: auto;
-    background: white;
-    display: flex;
-    flex-direction: column;
-    overflow: hidden;
+.date-label{
+align-self:center;
+background:white;
+color:#687586;
+font-size:11px;
+padding:7px 14px;
+border-radius:20px;
+margin-bottom:7px
 }
 
-/* CONTACT HEADER */
-.chat-header {
-    height: 70px;
-    flex-shrink: 0;
-    display: flex;
-    align-items: center;
-    gap: 12px;
-    padding: 0 14px;
-    background: white;
-    border-bottom: 1px solid #e5eaf0;
+.empty-chat{
+margin:auto;
+padding:20px;
+background:white;
+border-radius:15px;
+text-align:center;
+color:#657286;
+font-size:13px;
+line-height:1.7
 }
 
-.back-button {
-    color: var(--blue);
-    text-decoration: none;
-    font-size: 27px;
+.empty-chat strong{color:#172033;font-size:15px}
+
+.message{
+max-width:85%;
+padding:10px 12px 7px;
+border-radius:13px;
+font-size:15px;
+line-height:1.5;
+overflow-wrap:anywhere;
+box-shadow:0 1px 2px rgba(0,0,0,.06);
+cursor:pointer;
+position:relative
 }
 
-.avatar {
-    width: 44px;
-    height: 44px;
-    border-radius: 50%;
-    background: #dceaff;
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    font-size: 24px;
-    flex-shrink: 0;
+.sent{align-self:flex-end;background:#d8eaff;border-top-right-radius:3px}
+.received{align-self:flex-start;background:white;border-top-left-radius:3px}
+
+.message img{
+width:100%;
+max-width:250px;
+border-radius:9px;
+display:block
 }
 
-.contact-details {
-    flex: 1;
+.message audio{width:230px;max-width:100%}
+
+.forward-label{
+font-size:11px;
+color:#64748b;
+font-style:italic;
+margin-bottom:5px
 }
 
-.chat-name {
-    font-weight: bold;
-    font-size: 16px;
+.message-time{
+display:flex;
+justify-content:flex-end;
+align-items:center;
+gap:5px;
+color:#748092;
+font-size:10px;
+margin-top:5px
 }
 
-.chat-status {
-    color: #168b50;
-    font-size: 12px;
-    margin-top: 5px;
+.ticks{color:#758394;font-weight:bold;font-size:12px}
+.ticks.viewed{color:#1684cf}
+
+.message-status{font-size:9px;color:#758394}
+
+.recording-status{
+display:none;
+background:#fff0f0;
+color:#c62828;
+padding:9px;
+text-align:center;
+font-size:12px;
+flex-shrink:0
 }
 
-/* MESSAGES AREA */
-.messages {
-    flex: 1;
-    min-height: 0;
-    overflow-y: auto;
-    overscroll-behavior: contain;
-    padding: 14px;
-    display: flex;
-    flex-direction: column;
-    gap: 11px;
-    background-color: #edf3f8;
-    background-image: radial-gradient(
-        #dce5ee 0.7px,
-        transparent 0.7px
-    );
-    background-size: 18px 18px;
+.input-area{
+flex-shrink:0;
+background:white;
+padding:9px 9px calc(9px + env(safe-area-inset-bottom));
+border-top:1px solid #e5eaf0
 }
 
-.date-label {
-    align-self: center;
-    background: white;
-    color: #687586;
-    font-size: 11px;
-    padding: 7px 14px;
-    border-radius: 20px;
-    margin-bottom: 7px;
+.composer{display:flex;align-items:center;gap:5px;width:100%}
+
+.action-btn{
+width:36px;
+height:42px;
+flex-shrink:0;
+border:none;
+background:transparent;
+font-size:20px;
+cursor:pointer;
+border-radius:50%;
+display:flex;
+align-items:center;
+justify-content:center
 }
 
-.empty-chat {
-    margin: auto;
-    padding: 20px;
-    background: white;
-    border-radius: 15px;
-    text-align: center;
-    color: #657286;
-    font-size: 13px;
-    line-height: 1.7;
+.action-btn:active{background:#eaf1f9}
+
+.message-box{
+flex:1;
+min-width:0;
+min-height:46px;
+display:flex;
+align-items:center;
+background:#f5f7fa;
+border:1px solid #dce3eb;
+border-radius:25px;
+padding:0 5px 0 15px
 }
 
-.empty-chat strong {
-    color: #172033;
-    font-size: 15px;
+.message-box input{
+flex:1;
+width:100%;
+min-width:0;
+height:44px;
+border:none;
+outline:none;
+background:transparent;
+color:#172033;
+font-size:16px;
+font-family:Arial,sans-serif
 }
 
-/* MESSAGE BUBBLES */
-.message {
-    max-width: 85%;
-    padding: 10px 12px 7px;
-    border-radius: 13px;
-    font-size: 15px;
-    line-height: 1.5;
-    overflow-wrap: anywhere;
-    box-shadow: 0 1px 2px rgba(0,0,0,0.06);
+.message-box input::placeholder{color:#7c8795}
+
+.send-btn{
+width:45px;
+height:45px;
+flex-shrink:0;
+border:none;
+border-radius:50%;
+background:var(--green);
+color:#063b22;
+font-size:21px;
+font-weight:bold;
+cursor:pointer;
+display:flex;
+align-items:center;
+justify-content:center
 }
 
-.sent {
-    align-self: flex-end;
-    background: #d8eaff;
-    border-top-right-radius: 3px;
+.send-btn:active{transform:scale(.94)}
+.send-btn.record-btn{color:white}
+.send-btn.recording{background:#d32f2f;color:white}
+
+.small-note{
+text-align:center;
+color:#929baa;
+font-size:10px;
+margin-top:7px
 }
 
-.received {
-    align-self: flex-start;
-    background: white;
-    border-top-left-radius: 3px;
+/* MESSAGE OPTIONS MENU */
+
+.menu-overlay{
+display:none;
+position:fixed;
+inset:0;
+background:rgba(0,0,0,.25);
+z-index:20;
+align-items:flex-end;
+justify-content:center
 }
 
-.message img {
-    width: 100%;
-    max-width: 250px;
-    border-radius: 9px;
-    display: block;
+.menu-overlay.show{display:flex}
+
+.message-menu{
+width:100%;
+max-width:500px;
+background:white;
+border-radius:18px 18px 0 0;
+padding:12px 15px calc(15px + env(safe-area-inset-bottom));
+box-shadow:0 -5px 25px rgba(0,0,0,.15)
 }
 
-.message audio {
-    width: 230px;
-    max-width: 100%;
+.menu-heading{
+font-size:13px;
+color:#718096;
+text-align:center;
+padding:7px;
+border-bottom:1px solid #edf0f4;
+margin-bottom:7px
 }
 
-.message-time {
-    display: flex;
-    justify-content: flex-end;
-    align-items: center;
-    gap: 5px;
-    color: #748092;
-    font-size: 10px;
-    margin-top: 5px;
+.menu-option{
+display:flex;
+align-items:center;
+gap:13px;
+width:100%;
+padding:14px 10px;
+border:0;
+background:white;
+text-align:left;
+font-size:15px;
+color:#172033;
+border-radius:8px
 }
 
-.ticks {
-    color: #1684cf;
-    font-weight: bold;
-    font-size: 12px;
-}
+.menu-option:active{background:#edf3f8}
+.menu-option.danger{color:#d32f2f}
+.menu-option span{font-size:19px;width:25px}
 
-/* RECORDING STATUS */
-.recording-status {
-    display: none;
-    background: #fff0f0;
-    color: #c62828;
-    padding: 9px;
-    text-align: center;
-    font-size: 12px;
-    flex-shrink: 0;
-}
-
-/* BOTTOM COMPOSER */
-.input-area {
-    flex-shrink: 0;
-    background: white;
-    padding: 9px 9px calc(9px + env(safe-area-inset-bottom));
-    border-top: 1px solid #e5eaf0;
-}
-
-.composer {
-    display: flex;
-    align-items: center;
-    gap: 5px;
-    width: 100%;
-}
-
-.action-btn {
-    width: 36px;
-    height: 42px;
-    flex-shrink: 0;
-    border: none;
-    background: transparent;
-    font-size: 20px;
-    cursor: pointer;
-    border-radius: 50%;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-}
-
-.action-btn:active {
-    background: #eaf1f9;
-}
-
-.message-box {
-    flex: 1;
-    min-width: 0;
-    min-height: 46px;
-    display: flex;
-    align-items: center;
-    background: #f5f7fa;
-    border: 1px solid #dce3eb;
-    border-radius: 25px;
-    padding: 0 5px 0 15px;
-}
-
-.message-box input {
-    flex: 1;
-    width: 100%;
-    min-width: 0;
-    height: 44px;
-    border: none;
-    outline: none;
-    background: transparent;
-    color: #172033;
-    font-size: 16px;
-    font-family: Arial, sans-serif;
-}
-
-.message-box input::placeholder {
-    color: #7c8795;
-}
-
-.send-btn {
-    width: 45px;
-    height: 45px;
-    flex-shrink: 0;
-    border: none;
-    border-radius: 50%;
-    background: var(--green);
-    color: #063b22;
-    font-size: 21px;
-    font-weight: bold;
-    cursor: pointer;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-}
-
-.send-btn:active {
-    transform: scale(0.94);
-}
-
-.send-btn.record-btn {
-    color: white;
-}
-
-.send-btn.recording {
-    background: #d32f2f;
-    color: white;
-}
-
-.small-note {
-    text-align: center;
-    color: #929baa;
-    font-size: 10px;
-    margin-top: 7px;
-}
-
-/* SMALL PHONES */
-@media (max-width: 360px) {
-
-    .market-logo {
-        font-size: 13px;
-    }
-
-    .action-btn {
-        width: 30px;
-        font-size: 18px;
-    }
-
-    .send-btn {
-        width: 40px;
-        height: 40px;
-    }
-
-    .message-box input {
-        font-size: 15px;
-    }
+@media(max-width:360px){
+.market-logo{font-size:13px}
+.action-btn{width:30px;font-size:18px}
+.send-btn{width:40px;height:40px}
+.message-box input{font-size:15px}
 }
 </style>
 </head>
 
 <body>
 
-<!-- MARKETPLACE HEADER -->
 <header class="market-header">
-
-    <div class="market-logo">
-        🛍️ ENUGU MARKETPLACE
-    </div>
-
-    <a href="index.html">← Home</a>
-
+<div class="market-logo">🛍️ ENUGU MARKETPLACE</div>
+<a href="index.html">← Home</a>
 </header>
 
-<!-- CHAT CONTAINER -->
 <div class="chat-container">
 
-    <!-- CONTACT HEADER -->
-    <div class="chat-header">
+<div class="chat-header">
+<a href="inbox.html" class="back-button">‹</a>
+<div class="avatar" id="contactAvatar">👤</div>
 
-        <a href="index.html" class="back-button">‹</a>
+<div class="contact-details">
+<div class="chat-name" id="contactName">Marketplace Chat</div>
+<div class="chat-status">● Demo conversation</div>
+</div>
+</div>
 
-        <div class="avatar">👤</div>
+<div class="messages" id="messages">
+<div class="date-label">TODAY</div>
 
-        <div class="contact-details">
+<div class="empty-chat" id="welcome">
+<div style="font-size:38px">💬</div>
+<strong>Welcome to ENUGU MARKETPLACE</strong>
+<p>Send messages, pictures and voice notes.</p>
+</div>
+</div>
 
-            <div class="chat-name">
-                Marketplace Chat
-            </div>
+<div class="recording-status" id="recordingStatus">
+🔴 Recording voice note... Tap microphone to stop.
+</div>
 
-            <div class="chat-status">
-                ● Demo conversation
-            </div>
+<input type="file" id="cameraInput" accept="image/*" capture="environment" hidden>
+<input type="file" id="galleryInput" accept="image/*" hidden>
 
-        </div>
+<div class="input-area">
+<div class="composer">
 
-    </div>
+<button class="action-btn" type="button" onclick="insertEmoji()">😊</button>
 
-    <!-- MESSAGE DISPLAY -->
-    <div class="messages" id="messages">
+<div class="message-box">
+<input type="text" id="messageInput" placeholder="Message" autocomplete="off">
 
-        <div class="date-label">TODAY</div>
+<button class="action-btn" type="button" onclick="openGallery()">📎</button>
 
-        <div class="empty-chat" id="welcome">
+<button class="action-btn" type="button" onclick="openCamera()">📷</button>
+</div>
 
-            <div style="font-size:38px;">💬</div>
+<button class="send-btn record-btn" id="recordButton" type="button" onclick="handleComposerAction()">🎤</button>
 
-            <strong>
-                Welcome to ENUGU MARKETPLACE
-            </strong>
+</div>
 
-            <p>
-                Send messages, pictures and voice notes.
-            </p>
+<p class="small-note">Demo chat · Saved on this browser</p>
+</div>
 
-        </div>
+</div>
 
-    </div>
+<div class="menu-overlay" id="menuOverlay" onclick="closeMessageMenu(event)">
 
-    <!-- RECORDING STATUS -->
-    <div class="recording-status" id="recordingStatus">
-        🔴 Recording voice note... Tap microphone to stop.
-    </div>
+<div class="message-menu">
 
-    <!-- CAMERA INPUT -->
-    <input
-        type="file"
-        id="cameraInput"
-        accept="image/*"
-        capture="environment"
-        hidden
-    >
+<div class="menu-heading">Message options</div>
 
-    <!-- GALLERY INPUT -->
-    <input
-        type="file"
-        id="galleryInput"
-        accept="image/*"
-        hidden
-    >
+<button class="menu-option" onclick="copySelectedMessage()">
+<span>📋</span> Copy message
+</button>
 
-    <!-- WHATSAPP-STYLE COMPOSER -->
-    <div class="input-area">
+<button class="menu-option" id="editOption" onclick="editSelectedMessage()">
+<span>✏️</span> Edit message
+</button>
 
-        <div class="composer">
+<button class="menu-option" onclick="forwardSelectedMessage()">
+<span>↗️</span> Forward message
+</button>
 
-            <!-- EMOJI BUTTON -->
-            <button
-                class="action-btn"
-                type="button"
-                onclick="insertEmoji()"
-                title="Emoji"
-            >
-                😊
-            </button>
+<button class="menu-option danger" onclick="deleteSelectedMessage()">
+<span>🗑️</span> Delete message
+</button>
 
-            <div class="message-box">
+<button class="menu-option" onclick="hideMessageMenu()">
+<span>✖️</span> Cancel
+</button>
 
-                <!-- MESSAGE INPUT -->
-                <input
-                    type="text"
-                    id="messageInput"
-                    placeholder="Message"
-                    autocomplete="off"
-                >
-
-                <!-- ATTACHMENT / GALLERY -->
-                <button
-                    class="action-btn"
-                    type="button"
-                    onclick="openGallery()"
-                    title="Gallery"
-                >
-                    📎
-                </button>
-
-                <!-- CAMERA -->
-                <button
-                    class="action-btn"
-                    type="button"
-                    onclick="openCamera()"
-                    title="Camera"
-                >
-                    📷
-                </button>
-
-            </div>
-
-            <!-- DYNAMIC SEND / MICROPHONE -->
-            <button
-                class="send-btn record-btn"
-                id="recordButton"
-                type="button"
-                onclick="handleComposerAction()"
-                title="Voice note"
-            >
-                🎤
-            </button>
-
-        </div>
-
-        <p class="small-note">
-            Demo chat · Messages are saved in this browser only.
-        </p>
-
-    </div>
-
+</div>
 </div>
 
 <script>
 
-/* GET HTML ELEMENTS */
+/* CONTACT INFORMATION */
+
+const contacts = {
+amaka:{name:"Amaka Okafor",avatar:"👩"},
+david:{name:"David Eze",avatar:"👨"},
+grace:{name:"Grace Nwankwo",avatar:"👩‍🦱"},
+samuel:{name:"Samuel Obi",avatar:"🧑"}
+};
+
+/* IDENTIFY CONTACT */
+
+const params = new URLSearchParams(window.location.search);
+let contactId = params.get("contact") || "amaka";
+
+if(!contacts[contactId]){
+contactId = "amaka";
+}
+
+const currentContact = contacts[contactId];
+
+document.getElementById("contactName").textContent = currentContact.name;
+document.getElementById("contactAvatar").textContent = currentContact.avatar;
+
+document.title = currentContact.name + " | ENUGU MARKETPLACE";
+
+/* STORAGE */
+
+const storageKey = "enuguChatMessages_" + contactId;
+const previewKey = "enuguChatPreview_" + contactId;
+
+/* ELEMENTS */
 
 const messagesBox = document.getElementById("messages");
 const messageInput = document.getElementById("messageInput");
-const welcome = document.getElementById("welcome");
 const recordButton = document.getElementById("recordButton");
-
+const welcome = document.getElementById("welcome");
 
 /* KEYBOARD ADJUSTMENT */
 
-function adjustForKeyboard() {
+function adjustForKeyboard(){
 
-    if (window.visualViewport) {
+const height = window.visualViewport
+? window.visualViewport.height
+: window.innerHeight;
 
-        const height = window.visualViewport.height;
-
-        document.documentElement.style.setProperty(
-            "--visible-height",
-            height + "px"
-        );
-
-    } else {
-
-        document.documentElement.style.setProperty(
-            "--visible-height",
-            window.innerHeight + "px"
-        );
-
-    }
-
+document.documentElement.style.setProperty(
+"--visible-height",
+height + "px"
+);
 }
 
 adjustForKeyboard();
 
-if (window.visualViewport) {
-
-    window.visualViewport.addEventListener(
-        "resize",
-        adjustForKeyboard
-    );
-
-    window.visualViewport.addEventListener(
-        "scroll",
-        adjustForKeyboard
-    );
-
+if(window.visualViewport){
+window.visualViewport.addEventListener("resize",adjustForKeyboard);
+window.visualViewport.addEventListener("scroll",adjustForKeyboard);
 }
 
-window.addEventListener("resize", adjustForKeyboard);
+window.addEventListener("resize",adjustForKeyboard);
 
-
-/* LOAD SAVED MESSAGES */
+/* LOAD MESSAGES */
 
 let chatMessages = [];
 
-try {
+try{
+chatMessages = JSON.parse(localStorage.getItem(storageKey) || "[]");
 
-    chatMessages = JSON.parse(
-        localStorage.getItem("enuguChatMessages") || "[]"
-    );
-
-    if (!Array.isArray(chatMessages)) {
-        chatMessages = [];
-    }
-
-} catch(error) {
-
-    chatMessages = [];
-
+if(!Array.isArray(chatMessages)){
+chatMessages = [];
 }
 
+}catch(error){
+chatMessages = [];
+}
 
 /* RECORDING VARIABLES */
 
@@ -565,526 +472,827 @@ let mediaRecorder = null;
 let audioChunks = [];
 let recording = false;
 
-
 /* SAVE MESSAGES */
 
-function saveMessages() {
+function saveMessages(){
 
-    try {
-
-        localStorage.setItem(
-            "enuguChatMessages",
-            JSON.stringify(chatMessages)
-        );
-
-    } catch(error) {
-
-        alert(
-            "Browser storage is full. Please remove some old messages."
-        );
-
-    }
+try{
+localStorage.setItem(storageKey,JSON.stringify(chatMessages));
+}catch(error){
+alert("Browser storage is full. Please remove some old messages.");
+}
 
 }
 
+/* MESSAGE PREVIEW TEXT */
 
-/* GET CURRENT TIME */
+function getPreviewText(message){
 
-function getTime() {
+if(!message) return "Start a conversation";
 
-    return new Date().toLocaleTimeString([], {
-        hour: "2-digit",
-        minute: "2-digit"
-    });
+if(message.type === "image") return "📷 Photo";
 
-}
+if(message.type === "audio") return "🎤 Voice message";
 
-
-/* SCROLL TO BOTTOM */
-
-function scrollToBottom() {
-
-    messagesBox.scrollTop = messagesBox.scrollHeight;
+return message.content || "Message";
 
 }
 
+/* UPDATE INBOX */
+
+function updateInboxPreview(message,unreadCount){
+
+const data = {
+text:getPreviewText(message),
+time:message ? (message.createdAt || new Date().toISOString()) : "",
+unread:unreadCount || 0
+};
+
+try{
+localStorage.setItem(previewKey,JSON.stringify(data));
+}catch(error){
+console.log("Inbox update failed:",error);
+}
+
+}
+
+/* REFRESH INBOX PREVIEW */
+
+function refreshInboxPreview(){
+
+const lastMessage = chatMessages[chatMessages.length - 1];
+
+if(lastMessage){
+updateInboxPreview(lastMessage,0);
+}else{
+updateInboxPreview(null,0);
+}
+
+}
+
+/* MARK CONVERSATION READ */
+
+function markConversationRead(){
+
+const lastMessage = chatMessages[chatMessages.length - 1];
+
+if(lastMessage){
+updateInboxPreview(lastMessage,0);
+}else{
+updateInboxPreview(null,0);
+}
+
+}
+
+markConversationRead();
+
+/* TIME */
+
+function getTime(){
+
+return new Date().toLocaleTimeString([],{
+hour:"2-digit",
+minute:"2-digit"
+});
+
+}
+
+/* SCROLL */
+
+function scrollToBottom(){
+
+messagesBox.scrollTop = messagesBox.scrollHeight;
+
+}
 
 /* DISPLAY MESSAGE */
 
-function displayMessage(message, save = false) {
+function displayMessage(message){
 
-    if (welcome) {
-        welcome.style.display = "none";
-    }
+if(welcome){
+welcome.style.display = "none";
+}
 
-    const bubble = document.createElement("div");
+const bubble = document.createElement("div");
 
-    bubble.className =
-        message.sender === "other"
-        ? "message received"
-        : "message sent";
+bubble.className = message.sender === "other"
+? "message received"
+: "message sent";
 
+if(message.forwarded){
 
-    /* TEXT MESSAGE */
+const forwardedLabel = document.createElement("div");
 
-    if (message.type === "text") {
+forwardedLabel.className = "forward-label";
+forwardedLabel.textContent = "↪ Forwarded";
 
-        const text = document.createElement("div");
-
-        text.textContent = message.content;
-
-        bubble.appendChild(text);
-
-    }
-
-
-    /* IMAGE MESSAGE */
-
-    if (message.type === "image") {
-
-        const image = document.createElement("img");
-
-        image.src = message.content;
-        image.alt = "Shared picture";
-
-        bubble.appendChild(image);
-
-    }
-
-
-    /* AUDIO MESSAGE */
-
-    if (message.type === "audio") {
-
-        const audio = document.createElement("audio");
-
-        audio.controls = true;
-        audio.src = message.content;
-
-        bubble.appendChild(audio);
-
-    }
-
-
-    /* MESSAGE TIME */
-
-    const time = document.createElement("div");
-
-    time.className = "message-time";
-
-    const timeText = document.createElement("span");
-
-    timeText.textContent = message.time || getTime();
-
-    time.appendChild(timeText);
-
-
-    /* DEMO DELIVERY TICKS */
-
-    if (message.sender !== "other") {
-
-        const ticks = document.createElement("span");
-
-        ticks.className = "ticks";
-        ticks.textContent = "✓✓";
-
-        time.appendChild(ticks);
-
-    }
-
-    bubble.appendChild(time);
-
-    messagesBox.appendChild(bubble);
-
-    scrollToBottom();
-
-
-    /* SAVE NEW MESSAGE */
-
-    if (save) {
-
-        chatMessages.push(message);
-
-        saveMessages();
-
-    }
+bubble.appendChild(forwardedLabel);
 
 }
 
+if(message.type === "text"){
 
-/* SEND TEXT MESSAGE */
+const text = document.createElement("div");
 
-function sendMessage() {
+text.textContent = message.content;
 
-    const text = messageInput.value.trim();
-
-    if (!text) return;
-
-    displayMessage({
-
-        type: "text",
-        content: text,
-        time: getTime(),
-        sender: "me"
-
-    }, true);
-
-    messageInput.value = "";
-
-    updateComposerButton();
-
-    messageInput.focus();
+bubble.appendChild(text);
 
 }
 
+if(message.type === "image"){
 
-/* WHATSAPP SEND / MICROPHONE BUTTON */
+const image = document.createElement("img");
 
-function updateComposerButton() {
+image.src = message.content;
+image.alt = "Shared picture";
 
-    if (recording) return;
-
-    if (messageInput.value.trim().length > 0) {
-
-        recordButton.textContent = "➤";
-
-        recordButton.classList.remove("record-btn");
-
-        recordButton.title = "Send message";
-
-    } else {
-
-        recordButton.textContent = "🎤";
-
-        recordButton.classList.add("record-btn");
-
-        recordButton.title = "Voice note";
-
-    }
+bubble.appendChild(image);
 
 }
 
+if(message.type === "audio"){
 
-/* DETECT TYPING */
+const audio = document.createElement("audio");
 
-messageInput.addEventListener("input", function() {
+audio.controls = true;
+audio.src = message.content;
 
-    updateComposerButton();
+bubble.appendChild(audio);
+
+}
+
+const time = document.createElement("div");
+
+time.className = "message-time";
+
+const timeText = document.createElement("span");
+
+timeText.textContent = message.time || getTime();
+
+time.appendChild(timeText);
+
+if(message.sender !== "other"){
+
+const ticks = document.createElement("span");
+
+ticks.className = message.viewed ? "ticks viewed" : "ticks";
+ticks.textContent = "✓✓";
+
+ticks.title = message.viewed ? "Viewed" : "Not viewed yet (demo)";
+
+time.appendChild(ticks);
+
+const status = document.createElement("span");
+
+status.className = "message-status";
+status.textContent = message.viewed ? "Viewed" : "Not viewed";
+
+time.appendChild(status);
+
+}else{
+
+const readLabel = document.createElement("span");
+
+readLabel.className = "message-status";
+readLabel.textContent = "Viewed";
+
+time.appendChild(readLabel);
+
+}
+
+bubble.appendChild(time);
+
+bubble.addEventListener("click",function(){
+openMessageMenu(message);
+});
+
+messagesBox.appendChild(bubble);
+
+scrollToBottom();
+
+}
+
+/* RENDER ALL MESSAGES */
+
+function renderMessages(){
+
+messagesBox.innerHTML = "";
+
+const dateLabel = document.createElement("div");
+
+dateLabel.className = "date-label";
+dateLabel.textContent = "TODAY";
+
+messagesBox.appendChild(dateLabel);
+
+if(chatMessages.length === 0){
+
+welcome.style.display = "block";
+messagesBox.appendChild(welcome);
+
+return;
+
+}
+
+welcome.style.display = "none";
+
+chatMessages.forEach(function(message){
+displayMessage(message);
+});
+
+}
+
+/* CREATE MESSAGE */
+
+function createMessage(type,content,sender){
+
+return {
+id:Date.now() + "_" + Math.random().toString(16).slice(2),
+type:type,
+content:content,
+time:getTime(),
+createdAt:new Date().toISOString(),
+sender:sender || "me",
+viewed:false,
+forwarded:false
+};
+
+}
+
+/* SEND TEXT */
+
+function sendMessage(){
+
+const text = messageInput.value.trim();
+
+if(!text) return;
+
+const message = createMessage("text",text,"me");
+
+chatMessages.push(message);
+
+saveMessages();
+
+updateInboxPreview(message,0);
+
+renderMessages();
+
+messageInput.value = "";
+
+updateComposerButton();
+
+messageInput.focus();
+
+}
+
+/* SEND / MICROPHONE BUTTON */
+
+function updateComposerButton(){
+
+if(recording) return;
+
+if(messageInput.value.trim().length > 0){
+
+recordButton.textContent = "➤";
+recordButton.classList.remove("record-btn");
+recordButton.title = "Send message";
+
+}else{
+
+recordButton.textContent = "🎤";
+recordButton.classList.add("record-btn");
+recordButton.title = "Voice note";
+
+}
+
+}
+
+messageInput.addEventListener("input",updateComposerButton);
+
+messageInput.addEventListener("keydown",function(event){
+
+if(event.key === "Enter"){
+event.preventDefault();
+sendMessage();
+}
 
 });
 
+function handleComposerAction(){
 
-/* SEND WHEN ENTER IS PRESSED */
+if(recording){
+toggleRecording();
+return;
+}
 
-messageInput.addEventListener("keydown", function(event) {
+if(messageInput.value.trim().length > 0){
+sendMessage();
+}else{
+toggleRecording();
+}
 
-    if (event.key === "Enter") {
+}
 
-        event.preventDefault();
+/* EMOJI */
 
-        sendMessage();
+function insertEmoji(){
 
-    }
+const emoji = "😊";
 
+const start = messageInput.selectionStart;
+const end = messageInput.selectionEnd;
+const current = messageInput.value;
+
+messageInput.value =
+current.substring(0,start) +
+emoji +
+current.substring(end);
+
+messageInput.focus();
+
+messageInput.selectionStart =
+messageInput.selectionEnd = start + emoji.length;
+
+updateComposerButton();
+
+}
+
+/* CAMERA AND GALLERY */
+
+function openCamera(){
+document.getElementById("cameraInput").click();
+}
+
+function openGallery(){
+document.getElementById("galleryInput").click();
+}
+
+/* IMAGE MESSAGE */
+
+function handleImage(file){
+
+if(!file) return;
+
+if(!file.type.startsWith("image/")){
+alert("Please select an image.");
+return;
+}
+
+if(file.size > 1500000){
+alert("Please choose an image smaller than 1.5MB.");
+return;
+}
+
+const reader = new FileReader();
+
+reader.onload = function(event){
+
+const message = createMessage("image",event.target.result,"me");
+
+chatMessages.push(message);
+
+saveMessages();
+
+updateInboxPreview(message,0);
+
+renderMessages();
+
+};
+
+reader.readAsDataURL(file);
+
+}
+
+document.getElementById("cameraInput").addEventListener("change",function(){
+handleImage(this.files[0]);
+this.value = "";
 });
 
-
-/* COMPOSER BUTTON ACTION */
-
-function handleComposerAction() {
-
-    if (recording) {
-
-        toggleRecording();
-
-        return;
-
-    }
-
-    if (messageInput.value.trim().length > 0) {
-
-        sendMessage();
-
-    } else {
-
-        toggleRecording();
-
-    }
-
-}
-
-
-/* EMOJI BUTTON */
-
-function insertEmoji() {
-
-    const emoji = "😊";
-
-    const start = messageInput.selectionStart;
-    const end = messageInput.selectionEnd;
-
-    const current = messageInput.value;
-
-    messageInput.value =
-        current.substring(0, start) +
-        emoji +
-        current.substring(end);
-
-    messageInput.focus();
-
-    messageInput.selectionStart =
-        messageInput.selectionEnd = start + emoji.length;
-
-    updateComposerButton();
-
-}
-
-
-/* OPEN CAMERA */
-
-function openCamera() {
-
-    document.getElementById("cameraInput").click();
-
-}
-
-
-/* OPEN GALLERY */
-
-function openGallery() {
-
-    document.getElementById("galleryInput").click();
-
-}
-
-
-/* HANDLE IMAGE */
-
-function handleImage(file) {
-
-    if (!file) return;
-
-    if (!file.type.startsWith("image/")) {
-
-        alert("Please select an image.");
-
-        return;
-
-    }
-
-    if (file.size > 1500000) {
-
-        alert("Please choose an image smaller than 1.5MB.");
-
-        return;
-
-    }
-
-    const reader = new FileReader();
-
-    reader.onload = function(event) {
-
-        displayMessage({
-
-            type: "image",
-            content: event.target.result,
-            time: getTime(),
-            sender: "me"
-
-        }, true);
-
-    };
-
-    reader.readAsDataURL(file);
-
-}
-
-
-/* CAMERA EVENT */
-
-document.getElementById("cameraInput")
-.addEventListener("change", function() {
-
-    handleImage(this.files[0]);
-
-    this.value = "";
-
+document.getElementById("galleryInput").addEventListener("change",function(){
+handleImage(this.files[0]);
+this.value = "";
 });
-
-
-/* GALLERY EVENT */
-
-document.getElementById("galleryInput")
-.addEventListener("change", function() {
-
-    handleImage(this.files[0]);
-
-    this.value = "";
-
-});
-
 
 /* VOICE RECORDING */
 
-async function toggleRecording() {
+async function toggleRecording(){
 
-    /* STOP RECORDING */
+if(recording){
 
-    if (recording) {
+if(mediaRecorder && mediaRecorder.state !== "inactive"){
+mediaRecorder.stop();
+}
 
-        if (mediaRecorder && mediaRecorder.state !== "inactive") {
-
-            mediaRecorder.stop();
-
-        }
-
-        return;
-
-    }
-
-
-    /* CHECK BROWSER SUPPORT */
-
-    if (
-        !navigator.mediaDevices ||
-        !navigator.mediaDevices.getUserMedia ||
-        !window.MediaRecorder
-    ) {
-
-        alert(
-            "Voice recording requires HTTPS and a supported browser."
-        );
-
-        return;
-
-    }
-
-
-    try {
-
-        const stream = await navigator.mediaDevices.getUserMedia({
-
-            audio: true
-
-        });
-
-        audioChunks = [];
-
-        let options = {};
-
-        if (MediaRecorder.isTypeSupported("audio/webm")) {
-
-            options.mimeType = "audio/webm";
-
-        }
-
-        mediaRecorder = new MediaRecorder(stream, options);
-
-
-        /* COLLECT AUDIO DATA */
-
-        mediaRecorder.ondataavailable = function(event) {
-
-            if (event.data.size > 0) {
-
-                audioChunks.push(event.data);
-
-            }
-
-        };
-
-
-        /* WHEN RECORDING STOPS */
-
-        mediaRecorder.onstop = function() {
-
-            const audioBlob = new Blob(audioChunks, {
-
-                type: mediaRecorder.mimeType || "audio/webm"
-
-            });
-
-            stream.getTracks().forEach(track => track.stop());
-
-            recording = false;
-
-            document.getElementById(
-                "recordingStatus"
-            ).style.display = "none";
-
-            recordButton.classList.remove("recording");
-
-            updateComposerButton();
-
-
-            if (audioBlob.size > 800000) {
-
-                alert(
-                    "Voice note is too large. Please record a shorter note."
-                );
-
-                return;
-
-            }
-
-            const reader = new FileReader();
-
-            reader.onload = function(event) {
-
-                displayMessage({
-
-                    type: "audio",
-                    content: event.target.result,
-                    time: getTime(),
-                    sender: "me"
-
-                }, true);
-
-            };
-
-            reader.readAsDataURL(audioBlob);
-
-        };
-
-
-        /* START RECORDING */
-
-        mediaRecorder.start();
-
-        recording = true;
-
-        recordButton.textContent = "⏹";
-
-        recordButton.classList.remove("record-btn");
-
-        recordButton.classList.add("recording");
-
-        document.getElementById(
-            "recordingStatus"
-        ).style.display = "block";
-
-
-    } catch(error) {
-
-        alert(
-            "Please allow microphone access and try again."
-        );
-
-    }
+return;
 
 }
 
+if(
+!navigator.mediaDevices ||
+!navigator.mediaDevices.getUserMedia ||
+!window.MediaRecorder
+){
 
-/* LOAD OLD MESSAGES */
+alert("Voice recording requires HTTPS and a supported browser.");
+return;
 
-chatMessages.forEach(function(message) {
+}
 
-    displayMessage(message);
+try{
+
+const stream = await navigator.mediaDevices.getUserMedia({audio:true});
+
+audioChunks = [];
+
+let options = {};
+
+if(MediaRecorder.isTypeSupported("audio/webm")){
+options.mimeType = "audio/webm";
+}
+
+mediaRecorder = new MediaRecorder(stream,options);
+
+mediaRecorder.ondataavailable = function(event){
+
+if(event.data.size > 0){
+audioChunks.push(event.data);
+}
+
+};
+
+mediaRecorder.onstop = function(){
+
+const audioBlob = new Blob(audioChunks,{
+type:mediaRecorder.mimeType || "audio/webm"
+});
+
+stream.getTracks().forEach(track => track.stop());
+
+recording = false;
+
+document.getElementById("recordingStatus").style.display = "none";
+
+recordButton.classList.remove("recording");
+
+updateComposerButton();
+
+if(audioBlob.size > 800000){
+alert("Voice note is too large. Please record a shorter note.");
+return;
+}
+
+const reader = new FileReader();
+
+reader.onload = function(event){
+
+const message = createMessage("audio",event.target.result,"me");
+
+chatMessages.push(message);
+
+saveMessages();
+
+updateInboxPreview(message,0);
+
+renderMessages();
+
+};
+
+reader.readAsDataURL(audioBlob);
+
+};
+
+mediaRecorder.start();
+
+recording = true;
+
+recordButton.textContent = "⏹";
+recordButton.classList.remove("record-btn");
+recordButton.classList.add("recording");
+
+document.getElementById("recordingStatus").style.display = "block";
+
+}catch(error){
+
+alert("Please allow microphone access and try again.");
+
+}
+
+}
+  /* MESSAGE OPTIONS */
+
+let selectedMessageId = null;
+
+const menuOverlay = document.getElementById("menuOverlay");
+
+function openMessageMenu(message){
+
+selectedMessageId = message.id;
+
+const editOption = document.getElementById("editOption");
+
+editOption.style.display =
+message.sender === "me" && message.type === "text"
+? "flex"
+: "none";
+
+menuOverlay.classList.add("show");
+
+}
+
+function hideMessageMenu(){
+
+menuOverlay.classList.remove("show");
+
+selectedMessageId = null;
+
+}
+
+function closeMessageMenu(event){
+
+if(event.target === menuOverlay){
+hideMessageMenu();
+}
+
+}
+
+function getSelectedMessage(){
+
+return chatMessages.find(function(message){
+return message.id === selectedMessageId;
+});
+
+}
+
+/* COPY MESSAGE */
+
+async function copySelectedMessage(){
+
+const message = getSelectedMessage();
+
+if(!message) return;
+
+if(message.type !== "text"){
+
+alert("Copy is currently available for text messages.");
+
+hideMessageMenu();
+
+return;
+
+}
+
+try{
+
+if(navigator.clipboard && window.isSecureContext){
+
+await navigator.clipboard.writeText(message.content);
+
+}else{
+
+const temp = document.createElement("textarea");
+
+temp.value = message.content;
+
+document.body.appendChild(temp);
+
+temp.select();
+
+document.execCommand("copy");
+
+temp.remove();
+
+}
+
+alert("Message copied!");
+
+}catch(error){
+
+alert("Could not copy this message.");
+
+}
+
+hideMessageMenu();
+
+}
+
+/* EDIT MESSAGE */
+
+function editSelectedMessage(){
+
+const message = getSelectedMessage();
+
+if(!message || message.sender !== "me" || message.type !== "text"){
+
+hideMessageMenu();
+
+return;
+
+}
+
+const updatedText = prompt(
+"Edit your message:",
+message.content
+);
+
+if(updatedText === null){
+
+hideMessageMenu();
+
+return;
+
+}
+
+if(!updatedText.trim()){
+
+alert("Message cannot be empty.");
+
+hideMessageMenu();
+
+return;
+
+}
+
+message.content = updatedText.trim();
+
+message.edited = true;
+
+message.time = getTime();
+
+message.createdAt = new Date().toISOString();
+
+saveMessages();
+
+refreshInboxPreview();
+
+hideMessageMenu();
+
+renderMessages();
+
+}
+
+/* DELETE MESSAGE */
+
+function deleteSelectedMessage(){
+
+const message = getSelectedMessage();
+
+if(!message){
+
+hideMessageMenu();
+
+return;
+
+}
+
+const confirmDelete = confirm(
+"Are you sure you want to delete this message?"
+);
+
+if(!confirmDelete){
+
+hideMessageMenu();
+
+return;
+
+}
+
+chatMessages = chatMessages.filter(function(item){
+
+return item.id !== selectedMessageId;
 
 });
 
+saveMessages();
 
-/* INITIAL BUTTON STATE */
+refreshInboxPreview();
+
+hideMessageMenu();
+
+renderMessages();
+
+}
+
+/* FORWARD MESSAGE */
+
+function forwardSelectedMessage(){
+
+const message = getSelectedMessage();
+
+if(!message){
+
+hideMessageMenu();
+
+return;
+
+}
+
+const options =
+"Enter the contact name:\n\n" +
+"amaka\n" +
+"david\n" +
+"grace\n" +
+"samuel";
+
+const destination = prompt(options);
+
+if(destination === null){
+
+hideMessageMenu();
+
+return;
+
+}
+
+const targetId = destination.trim().toLowerCase();
+
+if(!contacts[targetId]){
+
+alert("Contact not found. Enter amaka, david, grace or samuel.");
+
+hideMessageMenu();
+
+return;
+
+}
+
+if(targetId === contactId){
+
+alert("Choose a different contact to forward this message.");
+
+hideMessageMenu();
+
+return;
+
+}
+
+const targetKey = "enuguChatMessages_" + targetId;
+
+let targetMessages = [];
+
+try{
+
+targetMessages = JSON.parse(
+localStorage.getItem(targetKey) || "[]"
+);
+
+if(!Array.isArray(targetMessages)){
+targetMessages = [];
+}
+
+}catch(error){
+
+targetMessages = [];
+
+}
+
+const forwardedMessage = createMessage(
+message.type,
+message.content,
+"me"
+);
+
+forwardedMessage.forwarded = true;
+
+targetMessages.push(forwardedMessage);
+
+try{
+
+localStorage.setItem(
+targetKey,
+JSON.stringify(targetMessages)
+);
+
+const previewData = {
+
+text:getPreviewText(forwardedMessage),
+
+time:forwardedMessage.createdAt,
+
+unread:0
+
+};
+
+localStorage.setItem(
+"enuguChatPreview_" + targetId,
+JSON.stringify(previewData)
+);
+
+alert("Message forwarded to " + contacts[targetId].name + "!");
+
+}catch(error){
+
+alert("Could not forward. Browser storage may be full.");
+
+}
+
+hideMessageMenu();
+
+}
+
+/* LOAD OLD MESSAGES */
+
+renderMessages();
 
 updateComposerButton();
 
