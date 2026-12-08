@@ -1,0 +1,510 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Login | ENUGU MARKETPLACE</title>
+
+<meta name="description" content="Login to ENUGU MARKETPLACE. Buy and sell products, discover great deals and connect with buyers and sellers across Enugu State.">
+
+<meta name="theme-color" content="#0756B5">
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background: #f3f7fc;
+    color: #172b45;
+    min-height: 100vh;
+}
+
+/* HEADER */
+.header {
+    background: white;
+    padding: 18px 20px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+}
+
+.logo {
+    color: #0756B5;
+    font-size: 19px;
+    font-weight: 800;
+}
+
+.logo span {
+    color: #172b45;
+}
+
+.header-link {
+    color: #0756B5;
+    text-decoration: none;
+    font-size: 13px;
+    font-weight: bold;
+}
+
+/* MAIN */
+.main {
+    min-height: calc(100vh - 80px);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 35px 15px 100px;
+}
+
+.login-container {
+    width: 100%;
+    max-width: 440px;
+}
+
+/* BRAND */
+.brand {
+    text-align: center;
+    margin-bottom: 25px;
+}
+
+.brand-icon {
+    width: 65px;
+    height: 65px;
+    background: #0756B5;
+    color: white;
+    border-radius: 18px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-size: 30px;
+    font-weight: bold;
+    margin: auto auto 13px;
+    box-shadow: 0 8px 20px rgba(7,86,181,0.2);
+}
+
+.brand h1 {
+    color: #0756B5;
+    font-size: 25px;
+    font-weight: 800;
+}
+
+.brand p {
+    color: #748397;
+    font-size: 13px;
+    margin-top: 7px;
+}
+
+/* LOGIN CARD */
+.login-card {
+    background: white;
+    padding: 30px 23px;
+    border-radius: 17px;
+    box-shadow: 0 8px 35px rgba(20,60,110,0.08);
+    border: 1px solid #e7edf5;
+}
+
+.login-card h2 {
+    font-size: 23px;
+    margin-bottom: 7px;
+}
+
+.subtitle {
+    color: #8491a2;
+    font-size: 13px;
+    margin-bottom: 25px;
+}
+
+/* INPUTS */
+.form-group {
+    margin-bottom: 19px;
+}
+
+label {
+    display: block;
+    font-size: 13px;
+    font-weight: bold;
+    margin-bottom: 8px;
+}
+
+.input-box {
+    position: relative;
+}
+
+.input-box input {
+    width: 100%;
+    padding: 15px 14px;
+    border: 1px solid #dce4ef;
+    border-radius: 9px;
+    outline: none;
+    font-size: 15px;
+    background: #fbfdff;
+    transition: 0.3s;
+}
+
+.input-box input:focus {
+    border-color: #0756B5;
+    box-shadow: 0 0 0 3px rgba(7,86,181,0.09);
+}
+
+.show-password {
+    position: absolute;
+    right: 13px;
+    top: 50%;
+    transform: translateY(-50%);
+    border: none;
+    background: none;
+    color: #0756B5;
+    font-size: 12px;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+/* OPTIONS */
+.form-options {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin: 5px 0 22px;
+    font-size: 12px;
+}
+
+.remember {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+}
+
+.remember input {
+    accent-color: #0756B5;
+}
+
+a {
+    color: #0756B5;
+    text-decoration: none;
+}
+
+/* BUTTON */
+.login-button {
+    width: 100%;
+    padding: 15px;
+    background: #0756B5;
+    border: none;
+    border-radius: 9px;
+    color: white;
+    font-size: 15px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.login-button:hover {
+    background: #06458f;
+    transform: translateY(-2px);
+}
+
+/* DIVIDER */
+.divider {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin: 23px 0;
+    color: #9aa6b5;
+    font-size: 12px;
+}
+
+.divider::before,
+.divider::after {
+    content: "";
+    height: 1px;
+    flex: 1;
+    background: #e5eaf1;
+}
+
+/* SOCIAL BUTTONS */
+.social-button {
+    width: 100%;
+    padding: 13px;
+    border: 1px solid #dce4ef;
+    border-radius: 9px;
+    background: white;
+    margin-bottom: 11px;
+    font-size: 13px;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+.social-button:hover {
+    background: #f3f7fc;
+}
+
+.facebook {
+    background: #1877F2;
+    color: white;
+    border: none;
+}
+
+.facebook:hover {
+    background: #1264ce;
+}
+
+/* REGISTER */
+.register {
+    text-align: center;
+    margin-top: 25px;
+    font-size: 13px;
+    color: #78879a;
+}
+
+.register a {
+    font-weight: bold;
+}
+
+/* SECURITY MESSAGE */
+.security {
+    text-align: center;
+    color: #8b98a9;
+    font-size: 11px;
+    margin-top: 20px;
+}
+
+/* FOOTER */
+.footer {
+    text-align: center;
+    padding: 20px;
+    color: #8290a1;
+    font-size: 11px;
+}
+
+/* BOTTOM NAVIGATION */
+.bottom-nav {
+    position: fixed;
+    bottom: 0;
+    left: 0;
+    width: 100%;
+    background: white;
+    display: flex;
+    justify-content: space-around;
+    padding: 12px 5px;
+    border-top: 1px solid #e5eaf1;
+    box-shadow: 0 -3px 15px rgba(0,0,0,0.04);
+    z-index: 10;
+}
+
+.bottom-nav a {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 4px;
+    color: #7d8b9d;
+    font-size: 10px;
+    font-weight: bold;
+}
+
+.bottom-nav a.active {
+    color: #0756B5;
+}
+
+.nav-icon {
+    font-size: 19px;
+}
+
+@media(max-width: 380px) {
+    .login-card {
+        padding: 25px 17px;
+    }
+
+    .brand h1 {
+        font-size: 22px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<!-- HEADER -->
+<header class="header">
+    <div class="logo">ENUGU <span>MARKETPLACE</span></div>
+    <a href="index.html" class="header-link">Home</a>
+</header>
+
+<!-- MAIN -->
+<main class="main">
+
+<div class="login-container">
+
+    <!-- BRAND -->
+    <div class="brand">
+        <div class="brand-icon">E</div>
+
+        <h1>ENUGU MARKETPLACE</h1>
+
+        <p>Your Trusted Local Marketplace</p>
+    </div>
+
+    <!-- LOGIN CARD -->
+    <div class="login-card">
+
+        <h2>Welcome Back!</h2>
+
+        <p class="subtitle">
+            Login to continue buying and selling.
+        </p>
+
+        <form id="loginForm">
+
+            <div class="form-group">
+                <label for="email">Email Address</label>
+
+                <div class="input-box">
+                    <input
+                        type="email"
+                        id="email"
+                        placeholder="Enter your email address"
+                        required
+                    >
+                </div>
+            </div>
+
+            <div class="form-group">
+                <label for="password">Password</label>
+
+                <div class="input-box">
+                    <input
+                        type="password"
+                        id="password"
+                        placeholder="Enter your password"
+                        required
+                    >
+
+                    <button
+                        type="button"
+                        class="show-password"
+                        onclick="togglePassword()"
+                        id="showBtn"
+                    >
+                        SHOW
+                    </button>
+                </div>
+            </div>
+
+            <div class="form-options">
+
+                <label class="remember">
+                    <input type="checkbox" id="remember" checked>
+                    Remember me
+                </label>
+
+                <a href="forgot-password.html">
+                    Forgot password?
+                </a>
+
+            </div>
+
+            <button type="submit" class="login-button">
+                Login to Your Account →
+            </button>
+
+        </form>
+
+        <div class="divider">
+            OR CONTINUE WITH
+        </div>
+
+        <button class="social-button" type="button"
+            onclick="alert('Google login will be connected later.')">
+            🌐 Continue with Google
+        </button>
+
+        <button class="social-button facebook" type="button"
+            onclick="alert('Facebook login will be connected later.')">
+            f &nbsp; Continue with Facebook
+        </button>
+
+        <div class="register">
+            Don't have an account?
+            <a href="register.html">Create Free Account</a>
+        </div>
+
+    </div>
+
+    <div class="security">
+        🔒 Your account security matters to us.
+    </div>
+
+    <div class="footer">
+        © 2026 ENUGU MARKETPLACE. All Rights Reserved.
+    </div>
+
+</div>
+
+</main>
+
+<!-- BOTTOM NAVIGATION -->
+<nav class="bottom-nav">
+
+    <a href="index.html">
+        <span class="nav-icon">⌂</span>
+        Home
+    </a>
+
+    <a href="categories.html">
+        <span class="nav-icon">▦</span>
+        Categories
+    </a>
+
+    <a href="sell.html">
+        <span class="nav-icon">＋</span>
+        Sell
+    </a>
+
+    <a href="messages.html">
+        <span class="nav-icon">✉</span>
+        Messages
+    </a>
+
+    <a href="profile.html" class="active">
+        <span class="nav-icon">♙</span>
+        Account
+    </a>
+
+</nav>
+
+<script>
+
+// SHOW AND HIDE PASSWORD
+function togglePassword() {
+
+    const password = document.getElementById("password");
+    const button = document.getElementById("showBtn");
+
+    if (password.type === "password") {
+
+        password.type = "text";
+        button.textContent = "HIDE";
+
+    } else {
+
+        password.type = "password";
+        button.textContent = "SHOW";
+
+    }
+}
+
+// LOGIN FORM
+document.getElementById("loginForm").addEventListener("submit", function(e) {
+
+    e.preventDefault();
+
+    alert("Login system is not connected yet. We will connect the database next.");
+
+});
+
+</script>
+
+</body>
+</html>

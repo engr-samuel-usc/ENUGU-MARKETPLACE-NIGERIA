@@ -1,0 +1,546 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ENUGU MARKETPLACE</title>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background: #f4f7fb;
+    color: #172033;
+    padding-bottom: 75px;
+}
+
+/* HEADER */
+header {
+    background: #0756B5;
+    color: white;
+    padding: 18px 15px;
+}
+
+.header-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+}
+
+.logo {
+    font-size: 19px;
+    font-weight: bold;
+}
+
+.header-links a {
+    color: white;
+    text-decoration: none;
+    font-size: 13px;
+    margin-left: 10px;
+}
+
+/* SEARCH */
+.search-area {
+    padding: 18px 15px;
+    background: white;
+}
+
+.search-area input {
+    width: 100%;
+    padding: 15px;
+    border: 1px solid #d5deea;
+    border-radius: 9px;
+    outline: none;
+    font-size: 15px;
+}
+
+/* HERO */
+.hero {
+    margin: 15px;
+    background: linear-gradient(120deg, #0756B5, #1688e8);
+    color: white;
+    padding: 30px 20px;
+    border-radius: 13px;
+}
+
+.hero h1 {
+    font-size: 25px;
+    margin-bottom: 12px;
+}
+
+.hero p {
+    font-size: 14px;
+    line-height: 1.6;
+    margin-bottom: 18px;
+}
+
+.hero a {
+    display: inline-block;
+    background: white;
+    color: #0756B5;
+    text-decoration: none;
+    padding: 12px 18px;
+    border-radius: 7px;
+    font-weight: bold;
+    font-size: 14px;
+}
+
+/* SECTIONS */
+section {
+    padding: 15px;
+}
+
+.section-heading {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 15px;
+}
+
+.section-heading h2 {
+    font-size: 19px;
+}
+
+.section-heading a {
+    color: #0756B5;
+    text-decoration: none;
+    font-size: 13px;
+}
+
+/* CATEGORIES */
+.categories {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 10px;
+}
+
+.category {
+    background: white;
+    border-radius: 10px;
+    padding: 14px 5px;
+    text-align: center;
+    border: 1px solid #e6ebf2;
+    cursor: pointer;
+}
+
+.category span {
+    font-size: 25px;
+    display: block;
+    margin-bottom: 7px;
+}
+
+.category p {
+    font-size: 11px;
+    font-weight: bold;
+}
+
+/* PRODUCTS */
+.products {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 13px;
+}
+
+.product {
+    background: white;
+    border-radius: 11px;
+    overflow: hidden;
+    border: 1px solid #e5eaf1;
+}
+
+.product img {
+    width: 100%;
+    height: 135px;
+    object-fit: cover;
+    background: #e9eef5;
+}
+
+.product-info {
+    padding: 11px;
+}
+
+.product-info h3 {
+    font-size: 14px;
+    margin-bottom: 7px;
+}
+
+.price {
+    color: #0756B5;
+    font-weight: bold;
+    font-size: 16px;
+    margin-bottom: 7px;
+}
+
+.location {
+    color: #777;
+    font-size: 11px;
+    margin-bottom: 10px;
+}
+
+.product button {
+    width: 100%;
+    padding: 10px;
+    border: none;
+    border-radius: 6px;
+    background: #0756B5;
+    color: white;
+    font-weight: bold;
+}
+
+/* SELL BANNER */
+.sell-banner {
+    background: #e6f1ff;
+    margin: 15px;
+    padding: 22px;
+    border-radius: 12px;
+    text-align: center;
+}
+
+.sell-banner h2 {
+    color: #0756B5;
+    font-size: 20px;
+    margin-bottom: 10px;
+}
+
+.sell-banner p {
+    font-size: 13px;
+    margin-bottom: 15px;
+}
+
+.sell-banner a {
+    display: inline-block;
+    background: #0756B5;
+    color: white;
+    padding: 12px 20px;
+    text-decoration: none;
+    border-radius: 7px;
+    font-weight: bold;
+}
+
+/* BOTTOM NAVIGATION */
+.bottom-nav {
+    position: fixed;
+    bottom: 0;
+    left: 0;
+    width: 100%;
+    background: white;
+    display: flex;
+    justify-content: space-around;
+    padding: 12px 3px;
+    box-shadow: 0 -2px 10px #00000012;
+}
+
+.bottom-nav a {
+    text-decoration: none;
+    color: #555;
+    font-size: 11px;
+    text-align: center;
+}
+
+.bottom-nav span {
+    display: block;
+    font-size: 19px;
+    margin-bottom: 4px;
+}
+
+.empty-message {
+    grid-column: 1 / -1;
+    text-align: center;
+    color: #777;
+    padding: 25px 5px;
+}
+
+footer {
+    text-align: center;
+    padding: 25px 10px;
+    color: #777;
+    font-size: 12px;
+}
+
+@media (min-width: 650px) {
+    .products {
+        grid-template-columns: repeat(4, 1fr);
+    }
+
+    main, section, .search-area {
+        max-width: 1100px;
+        margin-left: auto;
+        margin-right: auto;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+    <div class="header-top">
+        <div class="logo">🛍️ ENUGU MARKETPLACE</div>
+
+        <div class="header-links">
+            <a href="login.html">Login</a>
+            <a href="register.html">Join</a>
+        </div>
+    </div>
+</header>
+
+<div class="search-area">
+    <input
+        type="search"
+        id="searchInput"
+        placeholder="Search for phones, clothes, shoes..."
+        oninput="searchProducts()"
+    >
+</div>
+
+<main>
+
+    <div class="hero">
+        <h1>Buy and Sell Easily in Enugu!</h1>
+
+        <p>
+            Discover amazing products, connect with sellers,
+            and find what you need right here.
+        </p>
+
+        <a href="register.html">Create Free Account</a>
+    </div>
+
+    <section>
+        <div class="section-heading">
+            <h2>Shop by Category</h2>
+            <a href="categories.html">View All</a>
+        </div>
+
+        <div class="categories">
+
+            <div class="category" onclick="filterCategory('Phones')">
+                <span>📱</span>
+                <p>Phones</p>
+            </div>
+
+            <div class="category" onclick="filterCategory('Fashion')">
+                <span>👕</span>
+                <p>Fashion</p>
+            </div>
+
+            <div class="category" onclick="filterCategory('Electronics')">
+                <span>💻</span>
+                <p>Electronics</p>
+            </div>
+
+            <div class="category" onclick="filterCategory('Food')">
+                <span>🍎</span>
+                <p>Food</p>
+            </div>
+
+            <div class="category" onclick="filterCategory('Shoes')">
+                <span>👟</span>
+                <p>Shoes</p>
+            </div>
+
+            <div class="category" onclick="filterCategory('Home')">
+                <span>🛋️</span>
+                <p>Home</p>
+            </div>
+
+            <div class="category" onclick="filterCategory('Beauty')">
+                <span>💄</span>
+                <p>Beauty</p>
+            </div>
+
+            <div class="category" onclick="filterCategory('Other')">
+                <span>📦</span>
+                <p>Others</p>
+            </div>
+
+        </div>
+    </section>
+
+    <section>
+        <div class="section-heading">
+            <h2>Featured Products</h2>
+            <a href="categories.html">See More</a>
+        </div>
+
+        <div class="products" id="productList">
+
+            <div class="product" data-category="Phones">
+                <img src="https://images.unsplash.com/photo-1511707171634-5f897ff02aa9?w=500" alt="Smartphone">
+                <div class="product-info">
+                    <h3>Smartphone</h3>
+                    <p class="price">₦150,000</p>
+                    <p class="location">📍 Enugu</p>
+                    <button onclick="viewProduct('Smartphone')">View Product</button>
+                </div>
+            </div>
+
+            <div class="product" data-category="Fashion">
+                <img src="https://images.unsplash.com/photo-1521572163474-6864f9cf17ab?w=500" alt="Fashion shirt">
+                <div class="product-info">
+                    <h3>Quality T-Shirt</h3>
+                    <p class="price">₦8,500</p>
+                    <p class="location">📍 Nsukka</p>
+                    <button onclick="viewProduct('Quality T-Shirt')">View Product</button>
+                </div>
+            </div>
+
+            <div class="product" data-category="Electronics">
+                <img src="https://images.unsplash.com/photo-1496181133206-80ce9b88a853?w=500" alt="Laptop">
+                <div class="product-info">
+                    <h3>Laptop Computer</h3>
+                    <p class="price">₦350,000</p>
+                    <p class="location">📍 Enugu</p>
+                    <button onclick="viewProduct('Laptop Computer')">View Product</button>
+                </div>
+            </div>
+
+            <div class="product" data-category="Shoes">
+                <img src="https://images.unsplash.com/photo-1542291026-7eec264c27ff?w=500" alt="Sneakers">
+                <div class="product-info">
+                    <h3>Fashion Sneakers</h3>
+                    <p class="price">₦25,000</p>
+                    <p class="location">📍 Enugu</p>
+                    <button onclick="viewProduct('Fashion Sneakers')">View Product</button>
+                </div>
+            </div>
+
+            <div class="product" data-category="Home">
+                <img src="https://images.unsplash.com/photo-1555041469-a586c61ea9bc?w=500" alt="Living room furniture">
+                <div class="product-info">
+                    <h3>Living Room Sofa</h3>
+                    <p class="price">₦280,000</p>
+                    <p class="location">📍 Enugu</p>
+                    <button onclick="viewProduct('Living Room Sofa')">View Product</button>
+                </div>
+            </div>
+
+            <div class="product" data-category="Beauty">
+                <img src="https://images.unsplash.com/photo-1596462502278-27bfdc403348?w=500" alt="Beauty products">
+                <div class="product-info">
+                    <h3>Beauty Products</h3>
+                    <p class="price">₦12,000</p>
+                    <p class="location">📍 Nsukka</p>
+                    <button onclick="viewProduct('Beauty Products')">View Product</button>
+                </div>
+            </div>
+
+            <div class="product" data-category="Food">
+                <img src="https://images.unsplash.com/photo-1542838132-92c53300491e?w=500" alt="Fresh food">
+                <div class="product-info">
+                    <h3>Fresh Food Items</h3>
+                    <p class="price">₦5,000</p>
+                    <p class="location">📍 Enugu</p>
+                    <button onclick="viewProduct('Fresh Food Items')">View Product</button>
+                </div>
+            </div>
+
+            <div class="product" data-category="Other">
+                <img src="https://images.unsplash.com/photo-1491553895911-0055eca6402d?w=500" alt="Casual shoes">
+                <div class="product-info">
+                    <h3>Casual Items</h3>
+                    <p class="price">₦15,000</p>
+                    <p class="location">📍 Enugu</p>
+                    <button onclick="viewProduct('Casual Items')">View Product</button>
+                </div>
+            </div>
+
+        </div>
+    </section>
+
+    <div class="sell-banner">
+        <h2>Have Something to Sell?</h2>
+        <p>Join ENUGU MARKETPLACE and showcase your products to buyers.</p>
+        <a href="register.html">Start Selling</a>
+    </div>
+
+</main>
+
+<footer>
+    <p>© 2026 ENUGU MARKETPLACE</p>
+    <p>Connecting Buyers and Sellers Across Enugu State.</p>
+    <p>Sample products shown for demonstration only.</p>
+</footer>
+
+<nav class="bottom-nav">
+    <a href="index.html"><span>🏠</span>Home</a>
+    <a href="categories.html"><span>📂</span>Categories</a>
+    <a href="sell.html"><span>➕</span>Sell</a>
+    <a href="messages.html"><span>💬</span>Messages</a>
+    <a href="profile.html"><span>👤</span>Profile</a>
+</nav>
+
+<script>
+function searchProducts() {
+    let input = document.getElementById("searchInput")
+        .value.toLowerCase();
+
+    let products = document.querySelectorAll(".product");
+    let found = 0;
+
+    products.forEach(function(product) {
+        let name = product.querySelector("h3").textContent.toLowerCase();
+
+        if (name.includes(input)) {
+            product.style.display = "block";
+            found++;
+        } else {
+            product.style.display = "none";
+        }
+    });
+
+    showEmptyMessage(found);
+}
+
+function filterCategory(category) {
+    let products = document.querySelectorAll(".product");
+    let found = 0;
+
+    document.getElementById("searchInput").value = "";
+
+    products.forEach(function(product) {
+        if (product.dataset.category === category) {
+            product.style.display = "block";
+            found++;
+        } else {
+            product.style.display = "none";
+        }
+    });
+
+    showEmptyMessage(found);
+
+    document.getElementById("productList").scrollIntoView({
+        behavior: "smooth"
+    });
+}
+
+function showEmptyMessage(found) {
+    let oldMessage = document.getElementById("emptyMessage");
+
+    if (oldMessage) {
+        oldMessage.remove();
+    }
+
+    if (found === 0) {
+        let message = document.createElement("p");
+        message.id = "emptyMessage";
+        message.className = "empty-message";
+        message.textContent = "No matching products found.";
+
+        document.getElementById("productList").appendChild(message);
+    }
+}
+
+function viewProduct(name) {
+    alert(name + " is a sample product. Real product details and seller contact will be connected later.");
+}
+</script>
+
+</body>
+</html>
