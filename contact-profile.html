@@ -1,0 +1,243 @@
+
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Contact Profile | ENUGU MARKETPLACE</title>
+
+<style>
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+}
+
+body{
+font-family:Arial,sans-serif;
+background:#edf3f8;
+color:#172033;
+}
+
+.header{
+background:#0756B5;
+color:white;
+height:60px;
+padding:0 16px;
+display:flex;
+align-items:center;
+gap:18px;
+}
+
+.header a{
+color:white;
+text-decoration:none;
+font-size:28px;
+}
+
+.header h3{
+font-size:16px;
+}
+
+.profile-card{
+background:white;
+text-align:center;
+padding:35px 20px;
+margin-bottom:12px;
+}
+
+.profile-avatar{
+width:115px;
+height:115px;
+border-radius:50%;
+background:#dceaff;
+display:flex;
+align-items:center;
+justify-content:center;
+font-size:65px;
+margin:0 auto 17px;
+}
+
+.profile-name{
+font-size:22px;
+font-weight:bold;
+}
+
+.profile-about{
+color:#718096;
+font-size:14px;
+margin-top:9px;
+line-height:1.5;
+}
+
+.info-card{
+background:white;
+padding:22px;
+}
+
+.info-title{
+font-size:13px;
+color:#0756B5;
+font-weight:bold;
+margin-bottom:15px;
+}
+
+.info-row{
+display:flex;
+align-items:center;
+gap:16px;
+padding:17px 0;
+border-bottom:1px solid #edf0f4;
+}
+
+.info-icon{
+font-size:23px;
+width:28px;
+}
+
+.info-label{
+font-size:12px;
+color:#8793a1;
+margin-bottom:6px;
+}
+
+.info-value{
+font-size:15px;
+font-weight:500;
+}
+
+.footer{
+text-align:center;
+padding:25px;
+font-size:11px;
+color:#8793a1;
+}
+</style>
+</head>
+
+<body>
+
+<header class="header">
+<a href="javascript:history.back()">‹</a>
+<h3>Contact Information</h3>
+</header>
+
+<div class="profile-card">
+
+<div class="profile-avatar" id="profileAvatar">👤</div>
+
+<div class="profile-name" id="profileName">
+Marketplace Member
+</div>
+
+<div class="profile-about" id="profileAbout">
+Hey there! I am using ENUGU MARKETPLACE.
+</div>
+
+</div>
+
+<div class="info-card">
+
+<div class="info-title">CONTACT INFORMATION</div>
+
+<div class="info-row">
+<div class="info-icon">📞</div>
+<div>
+<div class="info-label">Phone number</div>
+<div class="info-value" id="profilePhone">Not provided</div>
+</div>
+</div>
+
+<div class="info-row">
+<div class="info-icon">📍</div>
+<div>
+<div class="info-label">Location</div>
+<div class="info-value" id="profileLocation">Not provided</div>
+</div>
+</div>
+
+<div class="info-row">
+<div class="info-icon">📅</div>
+<div>
+<div class="info-label">Member since</div>
+<div class="info-value" id="profileJoined">Demo Member</div>
+</div>
+</div>
+</div>
+
+<div class="footer">
+ENUGU MARKETPLACE · Member Profile
+</div>
+
+<script>
+
+/* CONTACT PROFILES */
+
+const contacts = {
+
+amaka:{
+name:"Amaka Okafor",
+avatar:"👩",
+about:"Hey there! I am using ENUGU MARKETPLACE.",
+phone:"Not provided",
+location:"Enugu State",
+joined:"Demo Member"
+},
+
+david:{
+name:"David Eze",
+avatar:"👨",
+about:"Available for business and shopping.",
+phone:"Not provided",
+location:"Enugu State",
+joined:"Demo Member"
+},
+
+grace:{
+name:"Grace Nwankwo",
+avatar:"👩‍🦱",
+about:"Welcome to my profile!",
+phone:"Not provided",
+location:"Enugu State",
+joined:"Demo Member"
+},
+
+samuel:{
+name:"Samuel Obi",
+avatar:"🧑",
+about:"Let's connect on ENUGU MARKETPLACE.",
+phone:"Not provided",
+location:"Enugu State",
+joined:"Demo Member"
+}
+
+};
+
+/* GET CONTACT ID */
+
+const params = new URLSearchParams(window.location.search);
+
+const id = params.get("contact") || "amaka";
+
+const person = contacts[id] || contacts.amaka;
+
+/* DISPLAY PROFILE */
+
+document.getElementById("profileAvatar").textContent = person.avatar;
+
+document.getElementById("profileName").textContent = person.name;
+
+document.getElementById("profileAbout").textContent = person.about;
+
+document.getElementById("profilePhone").textContent = person.phone;
+
+document.getElementById("profileLocation").textContent = person.location;
+
+document.getElementById("profileJoined").textContent = person.joined;
+
+</script>
+
+</body>
+</html>

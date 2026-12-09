@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -56,15 +57,10 @@ border-bottom:1px solid #e5eaf0
 .back-button{color:var(--blue);text-decoration:none;font-size:27px}
 
 .avatar{
-width:44px;
-height:44px;
-border-radius:50%;
-background:#dceaff;
-display:flex;
-justify-content:center;
-align-items:center;
-font-size:24px;
-flex-shrink:0
+width:44px;height:44px;border-radius:50%;
+background:#dceaff;display:flex;
+justify-content:center;align-items:center;
+font-size:24px;flex-shrink:0
 }
 
 .contact-details{flex:1}
@@ -72,101 +68,69 @@ flex-shrink:0
 .chat-status{color:#168b50;font-size:12px;margin-top:5px}
 
 .messages{
-flex:1;
-min-height:0;
-overflow-y:auto;
-overscroll-behavior:contain;
-padding:14px;
-display:flex;
-flex-direction:column;
-gap:11px;
+flex:1;min-height:0;overflow-y:auto;
+overscroll-behavior:contain;padding:14px;
+display:flex;flex-direction:column;gap:11px;
 background-color:#edf3f8;
 background-image:radial-gradient(#dce5ee .7px,transparent .7px);
 background-size:18px 18px
 }
 
 .date-label{
-align-self:center;
-background:white;
-color:#687586;
-font-size:11px;
-padding:7px 14px;
-border-radius:20px;
-margin-bottom:7px
+align-self:center;background:white;color:#687586;
+font-size:11px;padding:7px 14px;
+border-radius:20px;margin-bottom:7px
 }
 
 .empty-chat{
-margin:auto;
-padding:20px;
-background:white;
-border-radius:15px;
-text-align:center;
-color:#657286;
-font-size:13px;
-line-height:1.7
+margin:auto;padding:20px;background:white;
+border-radius:15px;text-align:center;
+color:#657286;font-size:13px;line-height:1.7
 }
 
 .empty-chat strong{color:#172033;font-size:15px}
 
 .message{
-max-width:85%;
-padding:10px 12px 7px;
-border-radius:13px;
-font-size:15px;
-line-height:1.5;
+max-width:85%;padding:10px 12px 7px;
+border-radius:13px;font-size:15px;line-height:1.5;
 overflow-wrap:anywhere;
 box-shadow:0 1px 2px rgba(0,0,0,.06);
-cursor:pointer;
-position:relative
+cursor:pointer;position:relative
 }
 
 .sent{align-self:flex-end;background:#d8eaff;border-top-right-radius:3px}
 .received{align-self:flex-start;background:white;border-top-left-radius:3px}
 
 .message img{
-width:100%;
-max-width:250px;
-border-radius:9px;
-display:block
+width:100%;max-width:250px;
+border-radius:9px;display:block
 }
 
 .message audio{width:230px;max-width:100%}
 
 .forward-label{
-font-size:11px;
-color:#64748b;
-font-style:italic;
-margin-bottom:5px
+font-size:11px;color:#64748b;
+font-style:italic;margin-bottom:5px
 }
 
 .message-time{
-display:flex;
-justify-content:flex-end;
-align-items:center;
-gap:5px;
-color:#748092;
-font-size:10px;
-margin-top:5px
+display:flex;justify-content:flex-end;
+align-items:center;gap:5px;
+color:#748092;font-size:10px;margin-top:5px
 }
 
 .ticks{color:#758394;font-weight:bold;font-size:12px}
 .ticks.viewed{color:#1684cf}
-
 .message-status{font-size:9px;color:#758394}
 
 .recording-status{
-display:none;
-background:#fff0f0;
-color:#c62828;
-padding:9px;
-text-align:center;
-font-size:12px;
-flex-shrink:0
+display:none;background:#fff0f0;color:#c62828;
+padding:9px;text-align:center;
+font-size:12px;flex-shrink:0
 }
 
 .input-area{
-flex-shrink:0;
-background:white;
+flex-shrink:0;background:white;
 padding:9px 9px calc(9px + env(safe-area-inset-bottom));
 border-top:1px solid #e5eaf0
 }
@@ -174,61 +138,34 @@ border-top:1px solid #e5eaf0
 .composer{display:flex;align-items:center;gap:5px;width:100%}
 
 .action-btn{
-width:36px;
-height:42px;
-flex-shrink:0;
-border:none;
-background:transparent;
-font-size:20px;
-cursor:pointer;
-border-radius:50%;
-display:flex;
-align-items:center;
-justify-content:center
+width:36px;height:42px;flex-shrink:0;
+border:none;background:transparent;font-size:20px;
+cursor:pointer;border-radius:50%;
+display:flex;align-items:center;justify-content:center
 }
 
 .action-btn:active{background:#eaf1f9}
 
 .message-box{
-flex:1;
-min-width:0;
-min-height:46px;
-display:flex;
-align-items:center;
-background:#f5f7fa;
-border:1px solid #dce3eb;
-border-radius:25px;
-padding:0 5px 0 15px
+flex:1;min-width:0;min-height:46px;
+display:flex;align-items:center;
+background:#f5f7fa;border:1px solid #dce3eb;
+border-radius:25px;padding:0 5px 0 15px
 }
 
 .message-box input{
-flex:1;
-width:100%;
-min-width:0;
-height:44px;
-border:none;
-outline:none;
-background:transparent;
-color:#172033;
-font-size:16px;
-font-family:Arial,sans-serif
+flex:1;width:100%;min-width:0;height:44px;
+border:none;outline:none;background:transparent;
+color:#172033;font-size:16px;font-family:Arial,sans-serif
 }
 
 .message-box input::placeholder{color:#7c8795}
 
 .send-btn{
-width:45px;
-height:45px;
-flex-shrink:0;
-border:none;
-border-radius:50%;
-background:var(--green);
-color:#063b22;
-font-size:21px;
-font-weight:bold;
-cursor:pointer;
-display:flex;
-align-items:center;
+width:45px;height:45px;flex-shrink:0;
+border:none;border-radius:50%;background:var(--green);
+color:#063b22;font-size:21px;font-weight:bold;
+cursor:pointer;display:flex;align-items:center;
 justify-content:center
 }
 
@@ -237,56 +174,37 @@ justify-content:center
 .send-btn.recording{background:#d32f2f;color:white}
 
 .small-note{
-text-align:center;
-color:#929baa;
-font-size:10px;
-margin-top:7px
+text-align:center;color:#929baa;
+font-size:10px;margin-top:7px
 }
 
 /* MESSAGE OPTIONS MENU */
 
 .menu-overlay{
-display:none;
-position:fixed;
-inset:0;
-background:rgba(0,0,0,.25);
-z-index:20;
-align-items:flex-end;
-justify-content:center
+display:none;position:fixed;inset:0;
+background:rgba(0,0,0,.25);z-index:20;
+align-items:flex-end;justify-content:center
 }
 
 .menu-overlay.show{display:flex}
 
 .message-menu{
-width:100%;
-max-width:500px;
-background:white;
+width:100%;max-width:500px;background:white;
 border-radius:18px 18px 0 0;
 padding:12px 15px calc(15px + env(safe-area-inset-bottom));
 box-shadow:0 -5px 25px rgba(0,0,0,.15)
 }
 
 .menu-heading{
-font-size:13px;
-color:#718096;
-text-align:center;
-padding:7px;
-border-bottom:1px solid #edf0f4;
-margin-bottom:7px
+font-size:13px;color:#718096;text-align:center;
+padding:7px;border-bottom:1px solid #edf0f4;margin-bottom:7px
 }
 
 .menu-option{
-display:flex;
-align-items:center;
-gap:13px;
-width:100%;
-padding:14px 10px;
-border:0;
-background:white;
-text-align:left;
-font-size:15px;
-color:#172033;
-border-radius:8px
+display:flex;align-items:center;gap:13px;
+width:100%;padding:14px 10px;border:0;
+background:white;text-align:left;font-size:15px;
+color:#172033;border-radius:8px
 }
 
 .menu-option:active{background:#edf3f8}
@@ -299,6 +217,23 @@ border-radius:8px
 .send-btn{width:40px;height:40px}
 .message-box input{font-size:15px}
 }
+  .profile-open{
+flex:1;
+min-width:0;
+display:flex;
+align-items:center;
+gap:12px;
+border:0;
+background:transparent;
+text-align:left;
+cursor:pointer;
+font-family:Arial,sans-serif;
+}
+
+.profile-arrow{
+font-size:25px;
+color:#8290a0;
+  }
 </style>
 </head>
 
@@ -312,18 +247,26 @@ border-radius:8px
 <div class="chat-container">
 
 <div class="chat-header">
+
 <a href="inbox.html" class="back-button">‹</a>
+
+<button class="profile-open" type="button" onclick="openContactProfile()">
+
 <div class="avatar" id="contactAvatar">👤</div>
 
 <div class="contact-details">
 <div class="chat-name" id="contactName">Marketplace Chat</div>
-<div class="chat-status">● Demo conversation</div>
+<div class="chat-status">● View profile</div>
 </div>
+
+<span class="profile-arrow">›</span>
+
+</button>
+
 </div>
 
 <div class="messages" id="messages">
 <div class="date-label">TODAY</div>
-
 <div class="empty-chat" id="welcome">
 <div style="font-size:38px">💬</div>
 <strong>Welcome to ENUGU MARKETPLACE</strong>
@@ -340,30 +283,23 @@ border-radius:8px
 
 <div class="input-area">
 <div class="composer">
-
-<button class="action-btn" type="button" onclick="insertEmoji()">😊</button>
+<button class="action-btn" type="button" onclick="insertEmoji()">👍</button>
 
 <div class="message-box">
 <input type="text" id="messageInput" placeholder="Message" autocomplete="off">
-
 <button class="action-btn" type="button" onclick="openGallery()">📎</button>
-
 <button class="action-btn" type="button" onclick="openCamera()">📷</button>
 </div>
 
 <button class="send-btn record-btn" id="recordButton" type="button" onclick="handleComposerAction()">🎤</button>
-
 </div>
-
 <p class="small-note">Demo chat · Saved on this browser</p>
 </div>
 
 </div>
 
 <div class="menu-overlay" id="menuOverlay" onclick="closeMessageMenu(event)">
-
 <div class="message-menu">
-
 <div class="menu-heading">Message options</div>
 
 <button class="menu-option" onclick="copySelectedMessage()">
@@ -385,7 +321,6 @@ border-radius:8px
 <button class="menu-option" onclick="hideMessageMenu()">
 <span>✖️</span> Cancel
 </button>
-
 </div>
 </div>
 
@@ -413,7 +348,6 @@ const currentContact = contacts[contactId];
 
 document.getElementById("contactName").textContent = currentContact.name;
 document.getElementById("contactAvatar").textContent = currentContact.avatar;
-
 document.title = currentContact.name + " | ENUGU MARKETPLACE";
 
 /* STORAGE */
@@ -427,6 +361,7 @@ const messagesBox = document.getElementById("messages");
 const messageInput = document.getElementById("messageInput");
 const recordButton = document.getElementById("recordButton");
 const welcome = document.getElementById("welcome");
+const menuOverlay = document.getElementById("menuOverlay");
 
 /* KEYBOARD ADJUSTMENT */
 
@@ -436,10 +371,7 @@ const height = window.visualViewport
 ? window.visualViewport.height
 : window.innerHeight;
 
-document.documentElement.style.setProperty(
-"--visible-height",
-height + "px"
-);
+document.documentElement.style.setProperty("--visible-height",height+"px");
 }
 
 adjustForKeyboard();
@@ -451,17 +383,17 @@ window.visualViewport.addEventListener("scroll",adjustForKeyboard);
 
 window.addEventListener("resize",adjustForKeyboard);
 
-/* LOAD MESSAGES */
+/* LOAD SAVED MESSAGES */
 
 let chatMessages = [];
 
 try{
-chatMessages = JSON.parse(localStorage.getItem(storageKey) || "[]");
+const savedMessages = localStorage.getItem(storageKey);
+const parsedMessages = JSON.parse(savedMessages || "[]");
 
-if(!Array.isArray(chatMessages)){
-chatMessages = [];
+if(Array.isArray(parsedMessages)){
+chatMessages = parsedMessages;
 }
-
 }catch(error){
 chatMessages = [];
 }
@@ -475,13 +407,13 @@ let recording = false;
 /* SAVE MESSAGES */
 
 function saveMessages(){
-
 try{
 localStorage.setItem(storageKey,JSON.stringify(chatMessages));
+return true;
 }catch(error){
 alert("Browser storage is full. Please remove some old messages.");
+return false;
 }
-
 }
 
 /* MESSAGE PREVIEW TEXT */
@@ -489,13 +421,10 @@ alert("Browser storage is full. Please remove some old messages.");
 function getPreviewText(message){
 
 if(!message) return "Start a conversation";
-
 if(message.type === "image") return "📷 Photo";
-
 if(message.type === "audio") return "🎤 Voice message";
 
 return message.content || "Message";
-
 }
 
 /* UPDATE INBOX */
@@ -513,7 +442,6 @@ localStorage.setItem(previewKey,JSON.stringify(data));
 }catch(error){
 console.log("Inbox update failed:",error);
 }
-
 }
 
 /* REFRESH INBOX PREVIEW */
@@ -527,45 +455,31 @@ updateInboxPreview(lastMessage,0);
 }else{
 updateInboxPreview(null,0);
 }
-
 }
 
 /* MARK CONVERSATION READ */
 
 function markConversationRead(){
-
-const lastMessage = chatMessages[chatMessages.length - 1];
-
-if(lastMessage){
-updateInboxPreview(lastMessage,0);
-}else{
-updateInboxPreview(null,0);
+refreshInboxPreview();
 }
-
-}
-
-markConversationRead();
 
 /* TIME */
 
 function getTime(){
-
-return new Date().toLocaleTimeString([],{
-hour:"2-digit",
-minute:"2-digit"
-});
-
-}
+    return new Date().toLocaleTimeString("en-US",{
+        hour:"numeric",
+        minute:"2-digit",
+        hour12:true
+    });
+  }
 
 /* SCROLL */
 
 function scrollToBottom(){
-
 messagesBox.scrollTop = messagesBox.scrollHeight;
-
 }
 
-/* DISPLAY MESSAGE */
+/* DISPLAY ONE MESSAGE */
 
 function displayMessage(message){
 
@@ -580,85 +494,55 @@ bubble.className = message.sender === "other"
 : "message sent";
 
 if(message.forwarded){
-
 const forwardedLabel = document.createElement("div");
-
 forwardedLabel.className = "forward-label";
 forwardedLabel.textContent = "↪ Forwarded";
-
 bubble.appendChild(forwardedLabel);
-
 }
 
 if(message.type === "text"){
-
 const text = document.createElement("div");
-
 text.textContent = message.content;
-
 bubble.appendChild(text);
-
 }
 
 if(message.type === "image"){
-
 const image = document.createElement("img");
-
 image.src = message.content;
 image.alt = "Shared picture";
-
 bubble.appendChild(image);
-
 }
 
 if(message.type === "audio"){
-
 const audio = document.createElement("audio");
-
 audio.controls = true;
 audio.src = message.content;
-
 bubble.appendChild(audio);
-
 }
 
 const time = document.createElement("div");
-
 time.className = "message-time";
 
 const timeText = document.createElement("span");
-
 timeText.textContent = message.time || getTime();
-
 time.appendChild(timeText);
 
 if(message.sender !== "other"){
-
 const ticks = document.createElement("span");
-
 ticks.className = message.viewed ? "ticks viewed" : "ticks";
 ticks.textContent = "✓✓";
-
 ticks.title = message.viewed ? "Viewed" : "Not viewed yet (demo)";
-
 time.appendChild(ticks);
 
 const status = document.createElement("span");
-
 status.className = "message-status";
 status.textContent = message.viewed ? "Viewed" : "Not viewed";
-
 time.appendChild(status);
-
 }else{
-
 const readLabel = document.createElement("span");
-
 readLabel.className = "message-status";
 readLabel.textContent = "Viewed";
-
 time.appendChild(readLabel);
-
 }
 
 bubble.appendChild(time);
@@ -668,9 +552,6 @@ openMessageMenu(message);
 });
 
 messagesBox.appendChild(bubble);
-
-scrollToBottom();
-
 }
 
 /* RENDER ALL MESSAGES */
@@ -680,19 +561,14 @@ function renderMessages(){
 messagesBox.innerHTML = "";
 
 const dateLabel = document.createElement("div");
-
 dateLabel.className = "date-label";
 dateLabel.textContent = "TODAY";
-
 messagesBox.appendChild(dateLabel);
 
 if(chatMessages.length === 0){
-
 welcome.style.display = "block";
 messagesBox.appendChild(welcome);
-
 return;
-
 }
 
 welcome.style.display = "none";
@@ -701,6 +577,7 @@ chatMessages.forEach(function(message){
 displayMessage(message);
 });
 
+scrollToBottom();
 }
 
 /* CREATE MESSAGE */
@@ -717,10 +594,9 @@ sender:sender || "me",
 viewed:false,
 forwarded:false
 };
-
 }
 
-/* SEND TEXT */
+/* SEND TEXT MESSAGE */
 
 function sendMessage(){
 
@@ -733,17 +609,12 @@ const message = createMessage("text",text,"me");
 chatMessages.push(message);
 
 saveMessages();
-
 updateInboxPreview(message,0);
-
 renderMessages();
 
 messageInput.value = "";
-
 updateComposerButton();
-
 messageInput.focus();
-
 }
 
 /* SEND / MICROPHONE BUTTON */
@@ -753,30 +624,23 @@ function updateComposerButton(){
 if(recording) return;
 
 if(messageInput.value.trim().length > 0){
-
 recordButton.textContent = "➤";
 recordButton.classList.remove("record-btn");
 recordButton.title = "Send message";
-
 }else{
-
-recordButton.textContent = "🎤";
+recordButton.textContent = "🎙️";
 recordButton.classList.add("record-btn");
 recordButton.title = "Voice note";
-
 }
-
 }
 
 messageInput.addEventListener("input",updateComposerButton);
 
 messageInput.addEventListener("keydown",function(event){
-
 if(event.key === "Enter"){
 event.preventDefault();
 sendMessage();
 }
-
 });
 
 function handleComposerAction(){
@@ -791,31 +655,24 @@ sendMessage();
 }else{
 toggleRecording();
 }
-
 }
 
 /* EMOJI */
 
 function insertEmoji(){
 
-const emoji = "😊";
-
+const emoji = "👍";
 const start = messageInput.selectionStart;
 const end = messageInput.selectionEnd;
 const current = messageInput.value;
 
 messageInput.value =
-current.substring(0,start) +
-emoji +
-current.substring(end);
+current.substring(0,start) + emoji + current.substring(end);
 
 messageInput.focus();
-
-messageInput.selectionStart =
-messageInput.selectionEnd = start + emoji.length;
+messageInput.selectionStart = messageInput.selectionEnd = start + emoji.length;
 
 updateComposerButton();
-
 }
 
 /* CAMERA AND GALLERY */
@@ -851,17 +708,12 @@ reader.onload = function(event){
 const message = createMessage("image",event.target.result,"me");
 
 chatMessages.push(message);
-
 saveMessages();
-
 updateInboxPreview(message,0);
-
 renderMessages();
-
 };
 
 reader.readAsDataURL(file);
-
 }
 
 document.getElementById("cameraInput").addEventListener("change",function(){
@@ -874,18 +726,17 @@ handleImage(this.files[0]);
 this.value = "";
 });
 
+/* END OF PART 1 */
+
 /* VOICE RECORDING */
 
 async function toggleRecording(){
 
 if(recording){
-
 if(mediaRecorder && mediaRecorder.state !== "inactive"){
 mediaRecorder.stop();
 }
-
 return;
-
 }
 
 if(
@@ -893,10 +744,8 @@ if(
 !navigator.mediaDevices.getUserMedia ||
 !window.MediaRecorder
 ){
-
 alert("Voice recording requires HTTPS and a supported browser.");
 return;
-
 }
 
 try{
@@ -914,11 +763,9 @@ options.mimeType = "audio/webm";
 mediaRecorder = new MediaRecorder(stream,options);
 
 mediaRecorder.ondataavailable = function(event){
-
 if(event.data.size > 0){
 audioChunks.push(event.data);
 }
-
 };
 
 mediaRecorder.onstop = function(){
@@ -932,7 +779,6 @@ stream.getTracks().forEach(track => track.stop());
 recording = false;
 
 document.getElementById("recordingStatus").style.display = "none";
-
 recordButton.classList.remove("recording");
 
 updateComposerButton();
@@ -949,17 +795,13 @@ reader.onload = function(event){
 const message = createMessage("audio",event.target.result,"me");
 
 chatMessages.push(message);
-
 saveMessages();
-
 updateInboxPreview(message,0);
-
 renderMessages();
 
 };
 
 reader.readAsDataURL(audioBlob);
-
 };
 
 mediaRecorder.start();
@@ -973,17 +815,14 @@ recordButton.classList.add("recording");
 document.getElementById("recordingStatus").style.display = "block";
 
 }catch(error){
-
 alert("Please allow microphone access and try again.");
-
 }
 
 }
-  /* MESSAGE OPTIONS */
+
+/* MESSAGE OPTIONS */
 
 let selectedMessageId = null;
-
-const menuOverlay = document.getElementById("menuOverlay");
 
 function openMessageMenu(message){
 
@@ -997,15 +836,12 @@ message.sender === "me" && message.type === "text"
 : "none";
 
 menuOverlay.classList.add("show");
-
 }
 
 function hideMessageMenu(){
 
 menuOverlay.classList.remove("show");
-
 selectedMessageId = null;
-
 }
 
 function closeMessageMenu(event){
@@ -1013,7 +849,6 @@ function closeMessageMenu(event){
 if(event.target === menuOverlay){
 hideMessageMenu();
 }
-
 }
 
 function getSelectedMessage(){
@@ -1021,7 +856,6 @@ function getSelectedMessage(){
 return chatMessages.find(function(message){
 return message.id === selectedMessageId;
 });
-
 }
 
 /* COPY MESSAGE */
@@ -1033,13 +867,9 @@ const message = getSelectedMessage();
 if(!message) return;
 
 if(message.type !== "text"){
-
-alert("Copy is currently available for text messages.");
-
+alert("Only text messages can be copied.");
 hideMessageMenu();
-
 return;
-
 }
 
 try{
@@ -1051,15 +881,11 @@ await navigator.clipboard.writeText(message.content);
 }else{
 
 const temp = document.createElement("textarea");
-
 temp.value = message.content;
 
 document.body.appendChild(temp);
-
 temp.select();
-
 document.execCommand("copy");
-
 temp.remove();
 
 }
@@ -1067,13 +893,10 @@ temp.remove();
 alert("Message copied!");
 
 }catch(error){
-
 alert("Could not copy this message.");
-
 }
 
 hideMessageMenu();
-
 }
 
 /* EDIT MESSAGE */
@@ -1083,52 +906,32 @@ function editSelectedMessage(){
 const message = getSelectedMessage();
 
 if(!message || message.sender !== "me" || message.type !== "text"){
-
 hideMessageMenu();
-
 return;
-
 }
 
-const updatedText = prompt(
-"Edit your message:",
-message.content
-);
+const updatedText = prompt("Edit your message:",message.content);
 
 if(updatedText === null){
-
 hideMessageMenu();
-
 return;
-
 }
 
 if(!updatedText.trim()){
-
 alert("Message cannot be empty.");
-
 hideMessageMenu();
-
 return;
-
 }
 
 message.content = updatedText.trim();
-
 message.edited = true;
-
 message.time = getTime();
-
 message.createdAt = new Date().toISOString();
 
 saveMessages();
-
 refreshInboxPreview();
-
-hideMessageMenu();
-
 renderMessages();
-
+hideMessageMenu();
 }
 
 /* DELETE MESSAGE */
@@ -1138,11 +941,8 @@ function deleteSelectedMessage(){
 const message = getSelectedMessage();
 
 if(!message){
-
 hideMessageMenu();
-
 return;
-
 }
 
 const confirmDelete = confirm(
@@ -1150,27 +950,18 @@ const confirmDelete = confirm(
 );
 
 if(!confirmDelete){
-
 hideMessageMenu();
-
 return;
-
 }
 
 chatMessages = chatMessages.filter(function(item){
-
 return item.id !== selectedMessageId;
-
 });
 
 saveMessages();
-
 refreshInboxPreview();
-
-hideMessageMenu();
-
 renderMessages();
-
+hideMessageMenu();
 }
 
 /* FORWARD MESSAGE */
@@ -1180,70 +971,320 @@ function forwardSelectedMessage(){
 const message = getSelectedMessage();
 
 if(!message){
-
 hideMessageMenu();
-
 return;
+}
+
+menuOverlay.classList.remove("show");
+
+const overlay = document.createElement("div");
+overlay.id = "forwardOverlay";
+
+overlay.style.cssText = `
+position:fixed;
+inset:0;
+background:#fff;
+z-index:100;
+display:flex;
+flex-direction:column;
+font-family:Arial,sans-serif;
+`;
+
+const header = document.createElement("div");
+
+header.style.cssText = `
+background:#0756B5;
+color:white;
+padding:17px;
+display:flex;
+align-items:center;
+gap:15px;
+font-size:18px;
+font-weight:bold;
+`;
+
+const closeButton = document.createElement("span");
+closeButton.textContent = "✕";
+closeButton.style.cursor = "pointer";
+closeButton.onclick = closeForward;
+
+header.appendChild(closeButton);
+header.appendChild(document.createTextNode("Forward message"));
+overlay.appendChild(header);
+
+/* SEARCH CONTACTS */
+
+const searchBox = document.createElement("input");
+
+searchBox.placeholder = "🔍 Search contacts";
+
+searchBox.style.cssText = `
+margin:14px;
+padding:13px 16px;
+border:1px solid #dce3eb;
+border-radius:25px;
+outline:none;
+font-size:15px;
+`;
+
+overlay.appendChild(searchBox);
+
+/* SELECTED CONTACTS AREA */
+
+const selectedTitle = document.createElement("div");
+
+selectedTitle.textContent = "Selected contacts";
+
+selectedTitle.style.cssText = `
+padding:5px 15px;
+font-size:13px;
+font-weight:bold;
+color:#64748b;
+`;
+
+overlay.appendChild(selectedTitle);
+
+const selectedArea = document.createElement("div");
+
+selectedArea.style.cssText = `
+display:flex;
+gap:12px;
+overflow-x:auto;
+padding:10px 15px;
+min-height:75px;
+border-bottom:1px solid #edf0f4;
+`;
+
+overlay.appendChild(selectedArea);
+
+/* CONTACT COUNT */
+
+const count = document.createElement("div");
+
+count.style.cssText = `
+padding:13px 15px;
+font-size:13px;
+font-weight:bold;
+color:#0756B5;
+`;
+
+overlay.appendChild(count);
+
+/* CONTACT LIST */
+
+const list = document.createElement("div");
+
+list.style.cssText = `
+flex:1;
+overflow-y:auto;
+padding-bottom:90px;
+`;
+
+overlay.appendChild(list);
+
+/* SELECTED CONTACTS */
+
+const selected = new Set();
+
+/* FLOATING FORWARD BUTTON */
+
+const forwardButton = document.createElement("button");
+
+forwardButton.textContent = "➤ Forward (0)";
+
+forwardButton.style.cssText = `
+position:absolute;
+bottom:20px;
+right:18px;
+padding:15px 22px;
+border:0;
+border-radius:30px;
+background:#16B967;
+color:white;
+font-size:15px;
+font-weight:bold;
+box-shadow:0 4px 15px rgba(0,0,0,.2);
+`;
+
+overlay.appendChild(forwardButton);
+
+/* ADD OVERLAY TO SCREEN */
+
+document.body.appendChild(overlay);
+
+/* DISPLAY SELECTED CONTACTS */
+
+function renderSelected(){
+
+selectedArea.innerHTML = "";
+
+selected.forEach(function(id){
+
+const contact = contacts[id];
+
+const chip = document.createElement("div");
+
+chip.style.cssText = `
+min-width:65px;
+text-align:center;
+font-size:12px;
+color:#172033;
+`;
+
+const avatar = document.createElement("div");
+
+avatar.textContent = contact.avatar;
+
+avatar.style.cssText = `
+width:42px;
+height:42px;
+border-radius:50%;
+background:#dceaff;
+display:flex;
+align-items:center;
+justify-content:center;
+font-size:22px;
+margin:0 auto 5px;
+`;
+
+const name = document.createElement("div");
+
+name.textContent = contact.name.split(" ")[0];
+
+chip.appendChild(avatar);
+chip.appendChild(name);
+
+selectedArea.appendChild(chip);
+
+});
+
+count.textContent = selected.size + " contact(s) selected";
+
+forwardButton.textContent = "➤ Forward (" + selected.size + ")";
+}
+
+/* DISPLAY CONTACT LIST */
+
+function renderContacts(searchText){
+
+list.innerHTML = "";
+
+Object.keys(contacts).forEach(function(id){
+
+const contact = contacts[id];
+
+if(!contact.name.toLowerCase().includes(searchText.toLowerCase())){
+return;
+}
+
+const item = document.createElement("div");
+
+item.style.cssText = `
+display:flex;
+align-items:center;
+gap:13px;
+padding:13px 16px;
+border-bottom:1px solid #edf0f4;
+cursor:pointer;
+`;
+
+const avatar = document.createElement("div");
+
+avatar.textContent = contact.avatar;
+
+avatar.style.cssText = `
+width:45px;
+height:45px;
+border-radius:50%;
+background:#dceaff;
+display:flex;
+align-items:center;
+justify-content:center;
+font-size:24px;
+`;
+
+const name = document.createElement("div");
+
+name.textContent = contact.name;
+
+name.style.cssText = `
+flex:1;
+font-size:15px;
+font-weight:bold;
+`;
+
+const checkbox = document.createElement("input");
+
+checkbox.type = "checkbox";
+checkbox.checked = selected.has(id);
+
+checkbox.style.cssText = `
+width:21px;
+height:21px;
+accent-color:#0756B5;
+`;
+
+item.appendChild(avatar);
+item.appendChild(name);
+item.appendChild(checkbox);
+
+item.onclick = function(){
+
+if(selected.has(id)){
+
+selected.delete(id);
+
+}else{
+
+if(selected.size >= 10){
+alert("You can select a maximum of 10 people.");
+return;
+}
+
+selected.add(id);
 
 }
 
-const options =
-"Enter the contact name:\n\n" +
-"amaka\n" +
-"david\n" +
-"grace\n" +
-"samuel";
+renderContacts(searchBox.value);
+renderSelected();
 
-const destination = prompt(options);
+};
 
-if(destination === null){
+list.appendChild(item);
 
-hideMessageMenu();
-
-return;
+});
 
 }
 
-const targetId = destination.trim().toLowerCase();
+/* SEARCH CONTACTS */
 
-if(!contacts[targetId]){
+searchBox.addEventListener("input",function(){
+renderContacts(this.value);
+});
 
-alert("Contact not found. Enter amaka, david, grace or samuel.");
+/* FORWARD TO SELECTED CONTACTS */
 
-hideMessageMenu();
+forwardButton.onclick = function(){
 
+if(selected.size === 0){
+alert("Please select at least one contact.");
 return;
-
 }
 
-if(targetId === contactId){
+let successful = 0;
 
-alert("Choose a different contact to forward this message.");
-
-hideMessageMenu();
-
-return;
-
-}
-
-const targetKey = "enuguChatMessages_" + targetId;
-
-let targetMessages = [];
+for(const targetId of selected){
 
 try{
 
-targetMessages = JSON.parse(
+const targetKey = "enuguChatMessages_" + targetId;
+
+let targetMessages = JSON.parse(
 localStorage.getItem(targetKey) || "[]"
 );
 
 if(!Array.isArray(targetMessages)){
 targetMessages = [];
-}
-
-}catch(error){
-
-targetMessages = [];
-
 }
 
 const forwardedMessage = createMessage(
@@ -1256,46 +1297,73 @@ forwardedMessage.forwarded = true;
 
 targetMessages.push(forwardedMessage);
 
-try{
-
 localStorage.setItem(
 targetKey,
 JSON.stringify(targetMessages)
 );
 
-const previewData = {
-
+localStorage.setItem(
+"enuguChatPreview_" + targetId,
+JSON.stringify({
 text:getPreviewText(forwardedMessage),
-
 time:forwardedMessage.createdAt,
-
 unread:0
+})
+);
+
+successful++;
+
+}catch(error){
+console.log("Forward failed:",error);
+}
+
+}
+
+alert("Message forwarded to " + successful + " contact(s).");
+
+closeForward();
 
 };
 
-localStorage.setItem(
-"enuguChatPreview_" + targetId,
-JSON.stringify(previewData)
-);
+/* CLOSE FORWARD SCREEN */
 
-alert("Message forwarded to " + contacts[targetId].name + "!");
+function closeForward(){
 
-}catch(error){
+const existingOverlay = document.getElementById("forwardOverlay");
 
-alert("Could not forward. Browser storage may be full.");
+if(existingOverlay){
+existingOverlay.remove();
+}
 
 }
 
-hideMessageMenu();
+/* INITIAL DISPLAY */
+
+renderContacts("");
+renderSelected();
 
 }
 
-/* LOAD OLD MESSAGES */
+/* LOAD OLD MESSAGES WHEN CHAT OPENS */
 
 renderMessages();
 
+/* UPDATE COMPOSER */
+
 updateComposerButton();
 
+/* MARK INBOX AS READ */
+
+markConversationRead();
+
+  /* OPEN CONTACT PROFILE */
+
+function openContactProfile(){
+
+window.location.href =
+"contact-profile.html?contact=" + encodeURIComponent(contactId);
+
+  }
 </script>
 
 </body>

@@ -113,6 +113,60 @@ body {
     margin-bottom: 25px;
 }
 
+  
+/* PROFILE PICTURE */
+
+.profile-photo-area{
+    text-align:center;
+    padding:15px;
+    background:#f8fbff;
+    border:1px solid #e3ebf5;
+    border-radius:12px;
+}
+
+.profile-preview{
+    width:115px;
+    height:115px;
+    margin:0 auto 15px;
+    border-radius:50%;
+    background:#e2edfc;
+    border:3px solid #d5e5fa;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    font-size:55px;
+    overflow:hidden;
+}
+
+.profile-preview img{
+    width:100%;
+    height:100%;
+    object-fit:cover;
+}
+
+.profile-photo-actions{
+    display:flex;
+    justify-content:center;
+    gap:10px;
+    flex-wrap:wrap;
+}
+
+.photo-action{
+    padding:11px 15px;
+    border:1px solid #cbdcf2;
+    border-radius:8px;
+    background:white;
+    color:#0756B5;
+    font-weight:bold;
+    font-size:12px;
+}
+
+.photo-hint{
+    margin-top:12px;
+    color:#8794a5;
+    font-size:11px;
+}
+
 /* FORM */
 .form-group {
     margin-bottom: 17px;
@@ -303,6 +357,54 @@ input:focus, select:focus {
             Register for free and start exploring.
         </p>
 
+      
+<!-- PROFILE PICTURE -->
+
+<div class="form-group">
+
+    <label>Profile Picture</label>
+
+    <div class="profile-photo-area">
+
+        <div class="profile-preview" id="profilePreview">
+            👤
+        </div>
+
+        <div class="profile-photo-actions">
+
+            <button type="button"
+            class="photo-action"
+            onclick="document.getElementById('cameraInput').click()">
+                📷 Camera
+            </button>
+
+            <button type="button"
+            class="photo-action"
+            onclick="document.getElementById('galleryInput').click()">
+                🖼️ Gallery
+            </button>
+
+        </div>
+
+        <input type="file"
+        id="cameraInput"
+        accept="image/*"
+        capture="user"
+        hidden>
+
+        <input type="file"
+        id="galleryInput"
+        accept="image/*"
+        hidden>
+
+        <p class="photo-hint">
+            Add a clear picture of yourself.
+        </p>
+
+    </div>
+
+</div>
+
         <form id="registerForm">
 
             <!-- FULL NAME -->
@@ -377,6 +479,23 @@ input:focus, select:focus {
                 </select>
 
             </div>
+
+          
+<!-- ABOUT ME -->
+
+<div class="form-group">
+
+    <label for="about">About Me</label>
+
+    <textarea
+        id="about"
+        placeholder="Tell people something about yourself..."
+        maxlength="250"
+        rows="3"
+        style="width:100%;padding:14px;border:1px solid #dce4ef;border-radius:9px;font-size:15px;font-family:Arial,sans-serif;resize:vertical;"
+    ></textarea>
+
+</div>
 
             <!-- PASSWORD -->
             <div class="form-group">
@@ -531,6 +650,55 @@ function togglePassword(inputId, buttonId) {
 
 }
 
+  
+// PROFILE PICTURE PREVIEW
+
+let registrationPhoto = "";
+
+function loadProfilePhoto(file){
+
+    if(!file) return;
+
+    if(!file.type.startsWith("image/")){
+        alert("Please select an image.");
+        return;
+    }
+
+    if(file.size > 1500000){
+        alert("Please choose a picture smaller than 1.5MB.");
+        return;
+    }
+
+    const reader = new FileReader();
+
+    reader.onload = function(e){
+
+        registrationPhoto = e.target.result;
+
+        document.getElementById("profilePreview").innerHTML =
+        '<img src="' + registrationPhoto + '" alt="Profile picture">';
+
+    };
+
+    reader.readAsDataURL(file);
+
+}
+
+document.getElementById("cameraInput").addEventListener("change",function(){
+
+    loadProfilePhoto(this.files[0]);
+    this.value = "";
+
+});
+
+document.getElementById("galleryInput").addEventListener("change",function(){
+
+    loadProfilePhoto(this.files[0]);
+    this.value = "";
+
+});
+
+
 // REGISTRATION FORM VALIDATION
 
 document.getElementById("registerForm").addEventListener("submit", function(e) {
@@ -541,17 +709,50 @@ document.getElementById("registerForm").addEventListener("submit", function(e) {
 
     const confirmPassword = document.getElementById("confirmPassword").value;
 
-    if (password !== confirmPassword) {
+    if(password !== confirmPassword){
 
         alert("Your passwords do not match. Please try again.");
-
         return;
 
     }
 
-    alert("Registration form is ready! We will connect the account database next.");
+    const memberProfile = {
+
+        name: document.getElementById("fullname").value.trim(),
+
+        email: document.getElementById("email").value.trim(),
+
+        phone: document.getElementById("phone").value.trim(),
+
+        location: document.getElementById("location").value,
+
+        about: document.getElementById("about").value.trim(),
+
+        photo: registrationPhoto,
+
+        joined: new Date().toLocaleDateString()
+
+    };
+
+    try {
+
+        localStorage.setItem(
+            "enuguMyProfile",
+            JSON.stringify(memberProfile)
+        );
+
+        alert("Welcome to ENUGU MARKETPLACE! Your account has been created successfully.");
+
+window.location.href = "index.html";
+
+    } catch(error) {
+
+        alert("Unable to save. Please choose a smaller profile picture.");
+
+    }
 
 });
+
 
 </script>
 

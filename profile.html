@@ -1,0 +1,275 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>My Profile | ENUGU MARKETPLACE</title>
+
+<style>
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+}
+
+body{
+    font-family:Arial,sans-serif;
+    background:#f3f7fc;
+    color:#172b45;
+}
+
+.header{
+    background:#0756B5;
+    color:white;
+    padding:18px;
+    display:flex;
+    align-items:center;
+    gap:15px;
+}
+
+.header a{
+    color:white;
+    text-decoration:none;
+    font-size:25px;
+}
+
+.container{
+    max-width:500px;
+    margin:auto;
+    padding:20px 15px 40px;
+}
+
+.profile-card{
+    background:white;
+    border-radius:15px;
+    padding:25px 20px;
+    text-align:center;
+    box-shadow:0 5px 20px rgba(0,0,0,0.05);
+}
+
+.avatar{
+    width:120px;
+    height:120px;
+    border-radius:50%;
+    background:#e2edfc;
+    margin:0 auto 15px;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    font-size:55px;
+    overflow:hidden;
+    border:3px solid #d5e5fa;
+}
+
+.avatar img{
+    width:100%;
+    height:100%;
+    object-fit:cover;
+}
+
+.name{
+    font-size:22px;
+    font-weight:bold;
+}
+
+.about{
+    color:#8290a1;
+    font-size:13px;
+    margin-top:9px;
+    line-height:1.5;
+}
+
+.edit-btn{
+    display:inline-block;
+    margin-top:18px;
+    padding:12px 22px;
+    background:#0756B5;
+    color:white;
+    text-decoration:none;
+    border-radius:8px;
+    font-weight:bold;
+    font-size:13px;
+}
+
+.info-card{
+    background:white;
+    border-radius:13px;
+    padding:20px;
+    margin-top:18px;
+}
+
+.info-title{
+    font-size:13px;
+    font-weight:bold;
+    color:#0756B5;
+    margin-bottom:18px;
+}
+
+.info-row{
+    display:flex;
+    gap:13px;
+    padding:13px 0;
+    border-bottom:1px solid #edf1f6;
+}
+
+.info-row:last-child{
+    border-bottom:none;
+}
+
+.info-icon{
+    font-size:21px;
+}
+
+.info-label{
+    font-size:11px;
+    color:#8995a5;
+    margin-bottom:5px;
+}
+
+.info-value{
+    font-size:14px;
+    font-weight:bold;
+    overflow-wrap:anywhere;
+}
+
+.footer{
+    text-align:center;
+    color:#9aa5b3;
+    font-size:11px;
+    margin-top:25px;
+}
+</style>
+</head>
+
+<body>
+
+<header class="header">
+<a href="index.html">‹</a>
+<h3>My Profile</h3>
+</header>
+
+<div class="container">
+
+<div class="profile-card">
+
+    <div class="avatar" id="profileAvatar">👤</div>
+
+    <div class="name" id="profileName">
+        Marketplace Member
+    </div>
+
+    <div class="about" id="profileAbout">
+        Welcome to ENUGU MARKETPLACE.
+    </div>
+
+    <a href="edit-profile.html" class="edit-btn">
+        ✏️ Edit Profile
+    </a>
+
+</div>
+
+<div class="info-card">
+
+    <div class="info-title">
+        MY ACCOUNT INFORMATION
+    </div>
+
+    <div class="info-row">
+        <div class="info-icon">✉️</div>
+        <div>
+            <div class="info-label">Email Address</div>
+            <div class="info-value" id="profileEmail">Not provided</div>
+        </div>
+    </div>
+
+    <div class="info-row">
+        <div class="info-icon">📞</div>
+        <div>
+            <div class="info-label">Phone Number</div>
+            <div class="info-value" id="profilePhone">Not provided</div>
+        </div>
+    </div>
+
+    <div class="info-row">
+        <div class="info-icon">📍</div>
+        <div>
+            <div class="info-label">Location</div>
+            <div class="info-value" id="profileLocation">Not provided</div>
+        </div>
+    </div>
+
+    <div class="info-row">
+        <div class="info-icon">📅</div>
+        <div>
+            <div class="info-label">Member Since</div>
+            <div class="info-value" id="profileJoined">Not available</div>
+        </div>
+    </div>
+
+</div>
+
+<div class="footer">
+ENUGU MARKETPLACE · My Account
+</div>
+
+</div>
+
+<script>
+
+/* LOAD MEMBER PROFILE */
+
+const memberProfile = JSON.parse(
+    localStorage.getItem("enuguMyProfile") || "{}"
+);
+
+/* DISPLAY MEMBER NAME */
+
+document.getElementById("profileName").textContent =
+    memberProfile.name || "Marketplace Member";
+
+/* DISPLAY ABOUT */
+
+document.getElementById("profileAbout").textContent =
+    memberProfile.about || "Welcome to ENUGU MARKETPLACE.";
+
+/* DISPLAY EMAIL */
+
+document.getElementById("profileEmail").textContent =
+    memberProfile.email || "Not provided";
+
+/* DISPLAY PHONE */
+
+document.getElementById("profilePhone").textContent =
+    memberProfile.phone || "Not provided";
+
+/* DISPLAY LOCATION */
+
+document.getElementById("profileLocation").textContent =
+    memberProfile.location || "Not provided";
+
+/* DISPLAY JOIN DATE */
+
+document.getElementById("profileJoined").textContent =
+    memberProfile.joined || "Not available";
+
+/* DISPLAY PROFILE PICTURE */
+
+if(memberProfile.photo){
+
+    const image = document.createElement("img");
+
+    image.src = memberProfile.photo;
+
+    document.getElementById("profileAvatar").innerHTML = "";
+
+    document.getElementById("profileAvatar").appendChild(image);
+
+}
+
+</script>
+
+</body>
+</html>
+
