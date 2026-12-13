@@ -741,6 +741,10 @@ document.getElementById("registerForm").addEventListener("submit", function(e) {
             JSON.stringify(memberProfile)
         );
 
+      localStorage.setItem(
+    "enuguLoginSession",
+    "loggedIn"
+);
         alert("Welcome to ENUGU MARKETPLACE! Your account has been created successfully.");
 
 window.location.href = "index.html";
