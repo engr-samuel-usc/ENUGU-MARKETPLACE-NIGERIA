@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Log Out | ENUGU MARKETPLACE</title>
+
+<style>
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+}
+
+body{
+    font-family:Arial,sans-serif;
+    background:#f4f7fb;
+    color:#172033;
+    min-height:100vh;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    padding:20px;
+}
+
+.container{
+    background:white;
+    width:100%;
+    max-width:400px;
+    padding:30px 22px;
+    border-radius:15px;
+    text-align:center;
+    box-shadow:0 3px 12px rgba(0,0,0,.07);
+}
+
+.icon{
+    font-size:60px;
+    margin-bottom:18px;
+}
+
+h2{
+    margin-bottom:12px;
+}
+
+p{
+    color:#667085;
+    font-size:14px;
+    line-height:1.6;
+}
+
+.warning{
+    background:#fff4e5;
+    color:#8a4b08;
+    padding:13px;
+    border-radius:9px;
+    margin-top:20px;
+    font-size:13px;
+    line-height:1.5;
+}
+
+button{
+    width:100%;
+    padding:14px;
+    border:none;
+    border-radius:9px;
+    font-size:15px;
+    font-weight:bold;
+    margin-top:15px;
+}
+
+.logout-button{
+    background:#dc3545;
+    color:white;
+}
+
+.cancel-button{
+    background:#e9f7ef;
+    color:#09349d;
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <div class="icon">🚪</div>
+
+    <h2>Log Out</h2>
+
+    <p>
+        Are you sure you want to leave your
+        ENUGU MARKETPLACE account?
+    </p>
+
+    <div class="warning">
+        Your saved profile and products must remain safe.
+        Logout will be activated after we separate the
+        login session from your saved profile.
+    </div>
+
+    <button class="logout-button" type="button"
+onclick="logoutUser()">
+    Yes, Log Out
+    </button>
+
+    <button class="cancel-button" type="button"
+    onclick="location.href='settings.html'">
+        Cancel
+    </button>
+
+</div>
+
+  <script>
+function logoutUser(){
+
+    localStorage.setItem("enuguLoginSession", "loggedOut");
+
+    window.location.href = "index.html";
+
+}
+  </script>
+</body>
+</html>

@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Notifications | ENUGU MARKETPLACE</title>
+
+<style>
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+}
+
+body{
+    font-family:Arial,sans-serif;
+    background:#f4f7fb;
+    color:#172033;
+}
+
+header{
+    background:#09349d;
+    color:white;
+    padding:18px;
+    display:flex;
+    align-items:center;
+    gap:15px;
+}
+
+header a{
+    color:white;
+    text-decoration:none;
+    font-size:25px;
+}
+
+.container{
+    padding:18px;
+}
+
+h2{
+    margin-bottom:8px;
+}
+
+.subtitle{
+    color:#667085;
+    font-size:14px;
+    margin-bottom:22px;
+}
+
+.setting-item{
+    background:white;
+    padding:17px;
+    border-radius:12px;
+    margin-bottom:12px;
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    box-shadow:0 2px 6px rgba(0,0,0,.05);
+}
+
+.setting-name{
+    font-weight:bold;
+    margin-bottom:5px;
+}
+
+.setting-description{
+    color:#667085;
+    font-size:12px;
+}
+
+input[type="checkbox"]{
+    width:22px;
+    height:22px;
+    accent-color:#09349d;
+}
+</style>
+</head>
+
+<body>
+
+<header>
+    <a href="settings.html">‹</a>
+    <h3>Notifications</h3>
+</header>
+
+<div class="container">
+
+    <h2>Notification Preferences</h2>
+
+    <p class="subtitle">
+        Choose which notifications you want to receive.
+    </p>
+
+    <div class="setting-item">
+        <div>
+            <div class="setting-name">Messages</div>
+            <div class="setting-description">New chat messages</div>
+        </div>
+        <input type="checkbox" id="messages">
+    </div>
+
+    <div class="setting-item">
+        <div>
+            <div class="setting-name">Marketplace Updates</div>
+            <div class="setting-description">Product and order updates</div>
+        </div>
+        <input type="checkbox" id="marketplace">
+    </div>
+
+    <div class="setting-item">
+        <div>
+            <div class="setting-name">Likes and Comments</div>
+            <div class="setting-description">Activity on your posts</div>
+        </div>
+        <input type="checkbox" id="activity">
+    </div>
+
+    <div class="setting-item">
+        <div>
+            <div class="setting-name">Promotions</div>
+            <div class="setting-description">Special offers and announcements</div>
+        </div>
+        <input type="checkbox" id="promotions">
+    </div>
+
+</div>
+
+  <script>
+
+// GET ALL NOTIFICATION SWITCHES
+const notificationOptions = [
+    "messages",
+    "marketplace",
+    "activity",
+    "promotions"
+];
+
+// LOAD SAVED SETTINGS
+let savedNotifications = JSON.parse(
+    localStorage.getItem("enuguNotifications") || "{}"
+);
+
+// SET DEFAULT VALUES AND LOAD SAVED VALUES
+notificationOptions.forEach(function(option){
+
+    const checkbox = document.getElementById(option);
+
+    checkbox.checked = savedNotifications[option] ?? true;
+
+    // SAVE WHEN SWITCH CHANGES
+    checkbox.addEventListener("change", function(){
+
+        savedNotifications[option] = checkbox.checked;
+
+        localStorage.setItem(
+            "enuguNotifications",
+            JSON.stringify(savedNotifications)
+        );
+
+    });
+
+});
+
+  </script>
+  
+</body>
+</html>

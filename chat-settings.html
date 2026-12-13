@@ -1,0 +1,193 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Chat Settings | ENUGU MARKETPLACE</title>
+
+<style>
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+}
+
+body{
+    font-family:Arial,sans-serif;
+    background:#f4f7fb;
+    color:#172033;
+}
+
+header{
+    background:#09439d;
+    color:white;
+    padding:18px;
+    display:flex;
+    align-items:center;
+    gap:15px;
+}
+
+header a{
+    color:white;
+    text-decoration:none;
+    font-size:24px;
+}
+
+header h2{
+    font-size:19px;
+}
+
+.container{
+    padding:18px;
+}
+
+.section-title{
+    color:#09439d;
+    font-size:14px;
+    font-weight:bold;
+    margin:20px 0 10px;
+}
+
+.setting{
+    background:white;
+    padding:17px;
+    border-radius:10px;
+    margin-bottom:10px;
+}
+
+.setting label{
+    display:block;
+    font-weight:bold;
+    margin-bottom:10px;
+}
+
+.setting p{
+    color:#687386;
+    font-size:13px;
+    margin-bottom:12px;
+}
+
+select{
+    width:100%;
+    padding:12px;
+    border:1px solid #ccd5df;
+    border-radius:7px;
+    background:white;
+    font-size:15px;
+}
+
+button{
+    width:100%;
+    padding:15px;
+    background:#09439d;
+    color:white;
+    border:none;
+    border-radius:8px;
+    font-size:16px;
+    margin-top:15px;
+}
+</style>
+</head>
+
+<body>
+
+<header>
+    <a href="settings.html">‹</a>
+    <h2>Chat Settings</h2>
+</header>
+
+<div class="container">
+
+    <p class="section-title">CHAT APPEARANCE</p>
+
+    <div class="setting">
+        <label for="chatWallpaper">Chat Background</label>
+        <p>Choose your preferred chat background.</p>
+        <select id="chatWallpaper">
+            <option value="#ffffff">White</option>
+            <option value="#e9f7ef">Light Green</option>
+            <option value="#e8efff">Light Blue</option>
+            <option value="#fff2df">Light Orange</option>
+            <option value="#f1e8ff">Light Purple</option>
+        </select>
+    </div>
+
+    <div class="setting">
+        <label for="fontSize">Message Font Size</label>
+        <p>Choose how large chat messages should appear.</p>
+        <select id="fontSize">
+            <option value="13px">Small</option>
+            <option value="15px">Medium</option>
+            <option value="18px">Large</option>
+            <option value="21px">Extra Large</option>
+        </select>
+    </div>
+
+    <p class="section-title">MESSAGE BEHAVIOUR</p>
+
+    <div class="setting">
+        <label for="enterBehavior">Enter Key</label>
+        <p>Choose what happens when you press Enter.</p>
+        <select id="enterBehavior">
+            <option value="send">Send Message</option>
+            <option value="newline">Create New Line</option>
+        </select>
+    </div>
+
+    <div class="setting">
+        <label for="chatNotifications">Chat Notifications</label>
+        <p>Choose whether to enable chat notifications.</p>
+        <select id="chatNotifications">
+            <option value="on">On</option>
+            <option value="off">Off</option>
+        </select>
+    </div>
+
+    <button onclick="saveChatSettings()">Save Chat Settings</button>
+
+</div>
+
+  
+<script>
+
+// SAVE CHAT SETTINGS
+function saveChatSettings(){
+
+    const settings = {
+        chatWallpaper: document.getElementById("chatWallpaper").value,
+        fontSize: document.getElementById("fontSize").value,
+        enterBehavior: document.getElementById("enterBehavior").value,
+        chatNotifications: document.getElementById("chatNotifications").value
+    };
+
+    localStorage.setItem(
+        "enuguChatSettings",
+        JSON.stringify(settings)
+    );
+
+    alert("Chat settings saved successfully!");
+}
+
+
+// LOAD CHAT SETTINGS
+function loadChatSettings(){
+
+    const saved = JSON.parse(
+        localStorage.getItem("enuguChatSettings")
+    );
+
+    if(!saved) return;
+
+    document.getElementById("chatWallpaper").value = saved.chatWallpaper;
+    document.getElementById("fontSize").value = saved.fontSize;
+    document.getElementById("enterBehavior").value = saved.enterBehavior;
+    document.getElementById("chatNotifications").value = saved.chatNotifications;
+}
+
+loadChatSettings();
+
+</script>
+
+</body>
+</html>

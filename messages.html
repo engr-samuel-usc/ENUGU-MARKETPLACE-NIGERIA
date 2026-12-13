@@ -92,7 +92,7 @@ color:#657286;font-size:13px;line-height:1.7
 
 .message{
 max-width:85%;padding:10px 12px 7px;
-border-radius:13px;font-size:15px;line-height:1.5;
+border-radius:13px;font-size:var(--chat-font-size, 15px);line-height:1.5;
 overflow-wrap:anywhere;
 box-shadow:0 1px 2px rgba(0,0,0,.06);
 cursor:pointer;position:relative
@@ -153,13 +153,15 @@ background:#f5f7fa;border:1px solid #dce3eb;
 border-radius:25px;padding:0 5px 0 15px
 }
 
-.message-box input{
+.message-box input,
+.message-box textarea{
 flex:1;width:100%;min-width:0;height:44px;
 border:none;outline:none;background:transparent;
 color:#172033;font-size:16px;font-family:Arial,sans-serif
 }
 
-.message-box input::placeholder{color:#7c8795}
+.message-box input::placeholder,
+.message-box textarea::placeholder{color:#7c8795}
 
 .send-btn{
 width:45px;height:45px;flex-shrink:0;
@@ -169,6 +171,15 @@ cursor:pointer;display:flex;align-items:center;
 justify-content:center
 }
 
+  .message-box textarea{
+    resize:none;
+    min-height:44px;
+    max-height:110px;
+    padding:12px 0;
+    line-height:20px;
+    overflow-y:auto;
+    font-family:Arial,sans-serif;
+  }
 .send-btn:active{transform:scale(.94)}
 .send-btn.record-btn{color:white}
 .send-btn.recording{background:#d32f2f;color:white}
@@ -234,6 +245,10 @@ font-family:Arial,sans-serif;
 font-size:25px;
 color:#8290a0;
   }
+  #fullImage.zoomed{
+    transform:scale(2);
+    cursor:zoom-out;
+  }
 </style>
 </head>
 
@@ -286,7 +301,7 @@ color:#8290a0;
 <button class="action-btn" type="button" onclick="insertEmoji()">👍</button>
 
 <div class="message-box">
-<input type="text" id="messageInput" placeholder="Message" autocomplete="off">
+<textarea id="messageInput" placeholder="Message" autocomplete="off" rows="1"></textarea>
 <button class="action-btn" type="button" onclick="openGallery()">📎</button>
 <button class="action-btn" type="button" onclick="openCamera()">📷</button>
 </div>
@@ -363,6 +378,25 @@ const recordButton = document.getElementById("recordButton");
 const welcome = document.getElementById("welcome");
 const menuOverlay = document.getElementById("menuOverlay");
 
+// LOAD SAVED CHAT SETTINGS
+const savedChatSettings = JSON.parse(
+    localStorage.getItem("enuguChatSettings") || "{}"
+);
+
+// APPLY MESSAGE FONT SIZE
+if(savedChatSettings.fontSize){
+    document.documentElement.style.setProperty(
+        "--chat-font-size",
+        savedChatSettings.fontSize
+    );
+}
+
+// APPLY CHAT BACKGROUND
+if(savedChatSettings.chatWallpaper){
+    messagesBox.style.backgroundColor =
+        savedChatSettings.chatWallpaper;
+  }
+  
 /* KEYBOARD ADJUSTMENT */
 
 function adjustForKeyboard(){
@@ -506,12 +540,23 @@ text.textContent = message.content;
 bubble.appendChild(text);
 }
 
+
 if(message.type === "image"){
-const image = document.createElement("img");
-image.src = message.content;
-image.alt = "Shared picture";
-bubble.appendChild(image);
+
+    const image = document.createElement("img");
+
+    image.src = message.content;
+    image.alt = "Shared picture";
+    image.style.cursor = "pointer";
+
+    image.onclick = function(event){
+        event.stopPropagation();
+        openImageViewer(message.content);
+    };
+
+    bubble.appendChild(image);
 }
+
 
 if(message.type === "audio"){
 const audio = document.createElement("audio");
@@ -636,12 +681,15 @@ recordButton.title = "Voice note";
 
 messageInput.addEventListener("input",updateComposerButton);
 
+
 messageInput.addEventListener("keydown",function(event){
-if(event.key === "Enter"){
-event.preventDefault();
-sendMessage();
-}
+
+    if(event.key === "Enter"){
+        return;
+    }
+
 });
+
 
 function handleComposerAction(){
 
@@ -1364,7 +1412,62 @@ window.location.href =
 "contact-profile.html?contact=" + encodeURIComponent(contactId);
 
   }
+
+  // OPEN FULL SCREEN IMAGE
+function openImageViewer(src){
+
+    const viewer = document.getElementById("imageViewer");
+    const fullImage = document.getElementById("fullImage");
+
+    fullImage.src = src;
+
+    viewer.style.display = "flex";
+}
+
+// CLOSE FULL SCREEN IMAGE
+function closeImageViewer(){
+
+    document.getElementById("imageViewer").style.display = "none";
+
+    document.getElementById("fullImage").src = "";
+}
 </script>
 
+  <!-- FULL SCREEN IMAGE VIEWER -->
+<div id="imageViewer" style="
+    display:none;
+    position:fixed;
+    inset:0;
+    background:rgba(0,0,0,0.96);
+    z-index:99999;
+    align-items:center;
+    justify-content:center;
+">
+
+    <button onclick="closeImageViewer()" style="
+        position:absolute;
+        top:20px;
+        right:20px;
+        background:#fff;
+        color:#000;
+        border:none;
+        border-radius:50%;
+        width:42px;
+        height:42px;
+        font-size:28px;
+    ">×</button>
+
+    <img id="fullImage"
+     alt="Full size shared picture"
+     onclick="this.classList.toggle('zoomed')"
+     style="
+        max-width:100%;
+        max-height:85vh;
+        object-fit:contain;
+        touch-action:pinch-zoom;
+        transition:transform 0.3s ease;
+        cursor:zoom-in;
+     ">
+</div>
 </body>
 </html>

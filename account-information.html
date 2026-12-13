@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Account Information | ENUGU MARKETPLACE</title>
+
+<style>
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+}
+
+body{
+    font-family:Arial,sans-serif;
+    background:#f4f7fb;
+    color:#172033;
+}
+
+header{
+    background:#09349d;
+    color:white;
+    padding:18px;
+    display:flex;
+    align-items:center;
+    gap:15px;
+}
+
+header a{
+    color:white;
+    text-decoration:none;
+    font-size:25px;
+}
+
+.container{
+    padding:18px;
+}
+
+h2{
+    margin-bottom:8px;
+}
+
+.subtitle{
+    color:#667085;
+    font-size:14px;
+    margin-bottom:20px;
+}
+
+.info-card{
+    background:white;
+    padding:18px;
+    border-radius:12px;
+    margin-bottom:13px;
+    box-shadow:0 2px 6px rgba(0,0,0,.05);
+}
+
+.info-label{
+    color:#667085;
+    font-size:13px;
+    margin-bottom:7px;
+}
+
+.info-value{
+    font-size:16px;
+    font-weight:bold;
+    overflow-wrap:anywhere;
+}
+
+</style>
+</head>
+
+<body>
+
+<header>
+    <a href="settings.html">‹</a>
+    <h3>Account Information</h3>
+</header>
+
+<div class="container">
+
+    <h2>My Account</h2>
+
+    <p class="subtitle">
+        View your registered account information.
+    </p>
+
+    <div class="info-card">
+        <div class="info-label">Full Name</div>
+        <div class="info-value" id="accountName">Loading...</div>
+    </div>
+
+    <div class="info-card">
+        <div class="info-label">Email Address</div>
+        <div class="info-value" id="accountEmail">Loading...</div>
+    </div>
+
+    <div class="info-card">
+        <div class="info-label">Phone Number</div>
+        <div class="info-value" id="accountPhone">Loading...</div>
+    </div>
+
+    <div class="info-card">
+        <div class="info-label">Location</div>
+        <div class="info-value" id="accountLocation">Loading...</div>
+    </div>
+
+    <div class="info-card">
+        <div class="info-label">Date Joined</div>
+        <div class="info-value" id="accountJoined">Loading...</div>
+    </div>
+
+    <div class="info-card">
+        <div class="info-label">Account Type</div>
+        <div class="info-value">Standard Member</div>
+    </div>
+
+</div>
+
+  <script>
+
+// GET SAVED USER PROFILE
+const profile = JSON.parse(
+    localStorage.getItem("enuguMyProfile") || "null"
+);
+
+// DISPLAY ACCOUNT INFORMATION
+if(profile){
+
+    document.getElementById("accountName").textContent =
+        profile.name || "Not provided";
+
+    document.getElementById("accountEmail").textContent =
+        profile.email || "Not provided";
+
+    document.getElementById("accountPhone").textContent =
+        profile.phone || "Not provided";
+
+    document.getElementById("accountLocation").textContent =
+        profile.location || "Not provided";
+
+    document.getElementById("accountJoined").textContent =
+        profile.joined || "Not provided";
+
+}else{
+
+    document.querySelector(".container").innerHTML =
+        "<h2>No Account Found</h2><p>Please register first.</p>";
+
+}
+
+  </script>
+</body>
+</html>

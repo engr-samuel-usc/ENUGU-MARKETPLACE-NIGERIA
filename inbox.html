@@ -129,6 +129,58 @@ header a{color:white;text-decoration:none;font-size:14px}
     display:none;
 }
 
+  /* WHATSAPP STYLE PROFILE PHOTO VIEWER */
+
+.photo-viewer{
+    position:fixed;
+    inset:0;
+    background:rgba(0,0,0,0.94);
+    z-index:9999;
+    display:none;
+    flex-direction:column;
+    align-items:center;
+    justify-content:center;
+}
+
+.photo-viewer img{
+    width:280px;
+    height:280px;
+    max-width:80vw;
+    max-height:80vw;
+    border-radius:50%;
+    object-fit:cover;
+    border:3px solid white;
+}
+
+  /* PROFILE PHOTO ZOOM */
+
+#viewerAvatar{
+    transition:transform 0.25s ease;
+    cursor:zoom-in;
+    touch-action:pinch-zoom;
+}
+
+#viewerAvatar.zoomed{
+    transform:scale(1.8);
+    cursor:zoom-out;
+  }
+.photo-viewer .photo-name{
+    color:white;
+    font-size:19px;
+    font-weight:bold;
+    margin-top:22px;
+}
+
+.photo-viewer .close-photo{
+    position:absolute;
+    top:25px;
+    right:22px;
+    color:white;
+    font-size:32px;
+    background:none;
+    border:none;
+    cursor:pointer;
+  }
 .note{
     font-size:11px;
     color:#8792a1;
@@ -239,6 +291,34 @@ header a{color:white;text-decoration:none;font-size:14px}
 
 </div>
 
+  <!-- PROFILE PHOTO VIEWER -->
+
+<div class="photo-viewer" id="photoViewer">
+
+    <button class="close-photo"
+    onclick="closePhotoViewer()">×</button>
+
+    <div id="viewerAvatar"
+    style="
+        width:280px;
+        height:280px;
+        max-width:80vw;
+        max-height:80vw;
+        border-radius:50%;
+        background:#dceaff;
+        display:flex;
+        align-items:center;
+        justify-content:center;
+        font-size:130px;
+        overflow:hidden;
+    ">
+        👤
+    </div>
+
+    <div class="photo-name" id="viewerName"></div>
+
+</div>
+  
 <script>
 
 // Load the latest conversation information
@@ -360,7 +440,47 @@ function searchChats(){
 
 }
 
+// OPEN WHATSAPP STYLE PROFILE PHOTO
 
+document.getElementById("chatList").addEventListener("click", function(event){
+
+    const avatar = event.target.closest(".avatar");
+
+    if(!avatar) return;
+
+    event.preventDefault();
+    event.stopPropagation();
+
+    const chat = avatar.closest(".chat-item");
+
+    const name = chat.querySelector(".name").textContent;
+
+    const viewerAvatar = document.getElementById("viewerAvatar");
+
+    viewerAvatar.innerHTML = avatar.innerHTML;
+
+    document.getElementById("viewerName").textContent = name;
+
+    document.getElementById("photoViewer").style.display = "flex";
+
+});
+
+// ZOOM PROFILE PHOTO
+
+document.getElementById("viewerAvatar").addEventListener("click",function(){
+
+    this.classList.toggle("zoomed");
+
+});
+  
+// CLOSE PROFILE PHOTO
+
+function closePhotoViewer(){
+
+    document.getElementById("photoViewer").style.display = "none";
+
+  }
+  
 // Load inbox information when the page opens
 loadInbox();
 

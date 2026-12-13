@@ -224,6 +224,13 @@ const memberProfile = JSON.parse(
     localStorage.getItem("enuguMyProfile") || "{}"
 );
 
+/* CHECK LOGIN SESSION */
+
+if(localStorage.getItem("enuguLoginSession") === "loggedOut"){
+
+    window.location.href = "login.html";
+
+  }
 /* DISPLAY MEMBER NAME */
 
 document.getElementById("profileName").textContent =

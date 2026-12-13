@@ -1,0 +1,358 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Edit Profile | ENUGU MARKETPLACE</title>
+
+<style>
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+}
+
+body{
+    font-family:Arial,sans-serif;
+    background:#f3f7fc;
+    color:#172b45;
+}
+
+header{
+    background:#0756B5;
+    color:white;
+    padding:18px;
+    display:flex;
+    align-items:center;
+    gap:15px;
+}
+
+header a{
+    color:white;
+    text-decoration:none;
+    font-size:25px;
+}
+
+.container{
+    max-width:500px;
+    margin:auto;
+    padding:20px 15px 40px;
+}
+
+.card{
+    background:white;
+    padding:22px;
+    border-radius:15px;
+    box-shadow:0 5px 20px rgba(0,0,0,0.05);
+}
+
+.photo-area{
+    text-align:center;
+    margin-bottom:25px;
+}
+
+.photo-preview{
+    width:120px;
+    height:120px;
+    border-radius:50%;
+    background:#e2edfc;
+    margin:0 auto 13px;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    font-size:55px;
+    overflow:hidden;
+    border:3px solid #d5e5fa;
+}
+
+.photo-preview img{
+    width:100%;
+    height:100%;
+    object-fit:cover;
+}
+
+.photo-buttons{
+    display:flex;
+    justify-content:center;
+    gap:10px;
+    flex-wrap:wrap;
+}
+
+.photo-buttons button{
+    padding:10px 15px;
+    border:1px solid #cbdcf2;
+    background:white;
+    color:#0756B5;
+    border-radius:8px;
+    font-weight:bold;
+}
+
+.form-group{
+    margin-bottom:17px;
+}
+
+label{
+    display:block;
+    font-size:13px;
+    font-weight:bold;
+    margin-bottom:8px;
+}
+
+input,textarea{
+    width:100%;
+    padding:14px;
+    border:1px solid #dce4ef;
+    border-radius:9px;
+    font-size:14px;
+    font-family:Arial,sans-serif;
+    outline:none;
+}
+
+input:focus,textarea:focus{
+    border-color:#0756B5;
+}
+
+textarea{
+    resize:vertical;
+    min-height:100px;
+}
+
+.save-btn{
+    width:100%;
+    padding:15px;
+    border:none;
+    background:#0756B5;
+    color:white;
+    border-radius:9px;
+    font-size:15px;
+    font-weight:bold;
+}
+
+</style>
+</head>
+
+<body>
+
+<header>
+    <a href="profile.html">‹</a>
+    <h3>Edit Profile</h3>
+</header>
+
+<div class="container">
+
+<div class="card">
+
+    <div class="photo-area">
+
+        <div class="photo-preview" id="photoPreview">
+            👤
+        </div>
+
+        <div class="photo-buttons">
+
+            <button type="button"
+            onclick="document.getElementById('cameraInput').click()">
+                📷 Camera
+            </button>
+
+            <button type="button"
+            onclick="document.getElementById('galleryInput').click()">
+                🖼️ Gallery
+            </button>
+
+        </div>
+
+        <input type="file"
+        id="cameraInput"
+        accept="image/*"
+        capture="user"
+        hidden>
+
+        <input type="file"
+        id="galleryInput"
+        accept="image/*"
+        hidden>
+
+    </div>
+
+    <form id="editProfileForm">
+
+        <div class="form-group">
+            <label for="fullName">Full Name</label>
+            <input type="text" id="fullName" required>
+        </div>
+
+        <div class="form-group">
+            <label for="phone">Phone Number</label>
+            <input type="tel" id="phone" required>
+        </div>
+
+        <div class="form-group">
+            <label for="location">Location</label>
+            <input type="text" id="location">
+        </div>
+
+        <div class="form-group">
+            <label for="about">About Me</label>
+            <textarea id="about" maxlength="250"></textarea>
+        </div>
+
+        <button type="submit" class="save-btn">
+            Save Changes
+        </button>
+
+    </form>
+
+</div>
+</div>
+
+  <script>
+
+    // CHECK LOGIN SESSION
+
+if(localStorage.getItem("enuguLoginSession") === "loggedOut"){
+
+    alert("Please log in to access your profile.");
+
+    window.location.href = "login.html";
+
+}
+// LOAD EXISTING PROFILE
+
+let memberProfile = {};
+
+try {
+
+    memberProfile = JSON.parse(
+        localStorage.getItem("enuguMyProfile") || "{}"
+    );
+
+} catch(error) {
+
+    memberProfile = {};
+
+}
+
+// FILL THE FORM
+
+document.getElementById("fullName").value =
+    memberProfile.name || "";
+
+document.getElementById("phone").value =
+    memberProfile.phone || "";
+
+document.getElementById("location").value =
+    memberProfile.location || "";
+
+document.getElementById("about").value =
+    memberProfile.about || "";
+
+
+// SHOW EXISTING PROFILE PICTURE
+
+if(memberProfile.photo){
+
+    document.getElementById("photoPreview").innerHTML =
+        '<img src="' + memberProfile.photo + '" alt="Profile picture">';
+
+}
+
+    // PROFILE PHOTO SELECTION
+
+let editedPhoto = memberProfile.photo || "";
+
+function selectProfilePhoto(file){
+
+    if(!file) return;
+
+    if(!file.type.startsWith("image/")){
+        alert("Please select a valid image.");
+        return;
+    }
+
+    if(file.size > 1500000){
+        alert("Please choose an image smaller than 1.5MB.");
+        return;
+    }
+
+    const reader = new FileReader();
+
+    reader.onload = function(e){
+
+        editedPhoto = e.target.result;
+
+        document.getElementById("photoPreview").innerHTML =
+            '<img src="' + editedPhoto + '" alt="Profile picture">';
+
+    };
+
+    reader.readAsDataURL(file);
+
+}
+
+
+// CAMERA BUTTON
+
+document.getElementById("cameraInput").addEventListener("change",function(){
+
+    selectProfilePhoto(this.files[0]);
+    this.value = "";
+
+});
+
+
+// GALLERY BUTTON
+
+document.getElementById("galleryInput").addEventListener("change",function(){
+
+    selectProfilePhoto(this.files[0]);
+    this.value = "";
+
+});
+
+
+// SAVE PROFILE CHANGES
+
+document.getElementById("editProfileForm").addEventListener("submit",function(e){
+
+    e.preventDefault();
+
+    const updatedProfile = {
+
+        ...memberProfile,
+
+        name: document.getElementById("fullName").value.trim(),
+
+        phone: document.getElementById("phone").value.trim(),
+
+        location: document.getElementById("location").value.trim(),
+
+        about: document.getElementById("about").value.trim(),
+
+        photo: editedPhoto
+
+    };
+
+    try{
+
+        localStorage.setItem(
+            "enuguMyProfile",
+            JSON.stringify(updatedProfile)
+        );
+
+        alert("Your profile has been updated successfully!");
+
+        window.location.href = "profile.html";
+
+    }catch(error){
+
+        alert("Unable to save. Please choose a smaller profile picture.");
+
+    }
+
+});
+  </script>
+</body>
+</html>

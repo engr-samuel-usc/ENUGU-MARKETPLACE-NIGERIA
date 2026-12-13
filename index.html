@@ -274,6 +274,55 @@ footer {
         margin-right: auto;
     }
 }
+  /* PROFESSIONAL ACCOUNT DROPDOWN */
+
+#accountMenu{
+    background: white;
+    position:relative;
+    display:inline-block;
+}
+
+#accountMenu button{
+    background:#0756B5;
+    color:white;
+    border:none;
+    padding:11px 16px;
+    border-radius:8px;
+    font-size:14px;
+    font-weight:bold;
+    cursor:pointer;
+}
+
+#accountDropdown{
+    position:absolute;
+    top:45px;
+    right:0;
+    width:180px;
+    background:white;
+    border:1px solid #e1e7ef;
+    border-radius:10px;
+    box-shadow:0 5px 18px rgba(0,0,0,0.15);
+    overflow:hidden;
+    z-index:9999;
+}
+
+#accountDropdown a{
+    display:block;
+    padding:13px 15px;
+    color:#263449;
+    text-decoration:none;
+    font-size:14px;
+    border-bottom:1px solid #edf0f5;
+}
+
+#accountDropdown a:last-child{
+    border-bottom:none;
+}
+
+#accountDropdown a:hover{
+    background:#f0f6ff;
+    color:#0756B5;
+  }
 </style>
 </head>
 
@@ -284,8 +333,29 @@ footer {
         <div class="logo">🛍️ ENUGU MARKETPLACE</div>
 
         <div class="header-links">
-            <a href="login.html">Login</a>
-            <a href="register.html">Join</a>
+
+    <a href="login.html" id="loginLink">Login</a>
+
+    <a href="register.html" id="joinLink">Join</a>
+
+    <div id="accountMenu" style="display:none;">
+
+        <button type="button" onclick="toggleAccountMenu()">
+            ☰
+        </button>
+
+        <div id="accountDropdown" style="display:none;">
+
+            <a href="profile.html">My Profile</a>
+
+            <a href="settings.html">Settings</a>
+
+            <a href="inbox.html">Messages</a>
+
+        </div>
+
+    </div>
+
         </div>
     </div>
 </header>
@@ -309,7 +379,7 @@ footer {
             and find what you need right here.
         </p>
 
-        <a href="register.html">Create Free Account</a>
+        <a href="register.html" id="createAccountLink">Create Free Account</a>
     </div>
 
     <section>
@@ -457,7 +527,7 @@ footer {
     <div class="sell-banner">
         <h2>Have Something to Sell?</h2>
         <p>Join ENUGU MARKETPLACE and showcase your products to buyers.</p>
-        <a href="register.html">Start Selling</a>
+        <a href="sell.html" id="startSellingLink" onclick="checkSellAccess(event)">Start Selling</a>
     </div>
 
 </main>
@@ -471,7 +541,9 @@ footer {
 <nav class="bottom-nav">
     <a href="index.html"><span>🏠</span>Home</a>
     <a href="categories.html"><span>📂</span>Categories</a>
-    <a href="sell.html"><span>➕</span>Sell</a>
+    <a href="sell.html" onclick="checkSellAccess(event)">
+    <span>➕</span>Sell
+    </a>
     <a href="inbox.html"><span>💬</span>Chats</a>
     <a href="profile.html"><span>👤</span>Profile</a>
 </nav>
@@ -540,6 +612,96 @@ function showEmptyMessage(found) {
 function viewProduct(name) {
     alert(name + " is a sample product. Real product details and seller contact will be connected later.");
 }
+  /* CHECK SELLING ACCESS */
+
+function checkSellAccess(event){
+
+    event.preventDefault();
+
+    const savedMember = JSON.parse(
+        localStorage.getItem("enuguMyProfile") || "null"
+    );
+
+    const loginSession =
+        localStorage.getItem("enuguLoginSession");
+
+    if(loginSession === "loggedOut" || !savedMember || !savedMember.name){
+
+        window.location.href = "login.html";
+
+    }else{
+
+        window.location.href = "sell.html";
+
+    }
+
+  }
+  /* UPDATE ACCOUNT LINKS */
+
+let memberIsRegistered = false;
+
+try {
+
+    const savedMember = JSON.parse(
+        localStorage.getItem("enuguMyProfile") || "null"
+    );
+
+    const loginSession =
+        localStorage.getItem("enuguLoginSession");
+
+    memberIsRegistered = !!(
+        savedMember &&
+        savedMember.name &&
+        loginSession !== "loggedOut"
+    );
+
+} catch(error) {
+
+    memberIsRegistered = false;
+
+  }
+
+function toggleAccountMenu(){
+
+    const dropdown = document.getElementById("accountDropdown");
+
+    if(dropdown.style.display === "none"){
+        dropdown.style.display = "block";
+    }else{
+        dropdown.style.display = "none";
+    }
+
+}
+
+if(memberIsRegistered){
+
+    const loginLink = document.getElementById("loginLink");
+    const joinLink = document.getElementById("joinLink");
+    const createAccountLink = document.getElementById("createAccountLink");
+    const startSellingLink = document.getElementById("startSellingLink");
+    const accountMenu = document.getElementById("accountMenu");
+
+    if(loginLink){
+        loginLink.style.display = "none";
+    }
+
+    if(joinLink){
+        joinLink.style.display = "none";
+    }
+
+    if(createAccountLink){
+        createAccountLink.style.display = "none";
+    }
+
+    if(startSellingLink){
+        startSellingLink.href = "sell.html";
+    }
+
+    if(accountMenu){
+        accountMenu.style.display = "block";
+    }
+
+  }
 </script>
 
 </body>

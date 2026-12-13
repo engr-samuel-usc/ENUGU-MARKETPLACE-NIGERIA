@@ -1,0 +1,185 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Privacy Settings | ENUGU MARKETPLACE</title>
+
+<style>
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+}
+
+body{
+    font-family:Arial,sans-serif;
+    background:#f4f7fb;
+    color:#172033;
+}
+
+header{
+    background:#09439d;
+    color:white;
+    padding:18px;
+    display:flex;
+    align-items:center;
+    gap:15px;
+}
+
+header a{
+    color:white;
+    text-decoration:none;
+    font-size:24px;
+}
+
+header h2{
+    font-size:19px;
+}
+
+.container{
+    padding:18px;
+}
+
+.section-title{
+    font-size:14px;
+    color:#2869ee;
+    margin:20px 0 10px;
+    font-weight:bold;
+}
+
+.setting{
+    background:white;
+    padding:17px;
+    margin-bottom:10px;
+    border-radius:10px;
+}
+
+.setting label{
+    display:block;
+    font-weight:bold;
+    margin-bottom:10px;
+}
+
+.setting p{
+    color:#687386;
+    font-size:13px;
+    margin-bottom:12px;
+}
+
+select{
+    width:100%;
+    padding:12px;
+    border:1px solid #ccd5df;
+    border-radius:7px;
+    background:white;
+    font-size:15px;
+}
+
+button{
+    width:100%;
+    padding:15px;
+    background:#09439d;
+    color:white;
+    border:none;
+    border-radius:8px;
+    font-size:16px;
+    margin-top:15px;
+}
+</style>
+</head>
+
+<body>
+
+<header>
+    <a href="settings.html">‹</a>
+    <h2>Privacy Settings</h2>
+</header>
+
+<div class="container">
+
+    <p class="section-title">WHO CAN SEE MY INFORMATION?</p>
+
+    <div class="setting">
+        <label for="profileVisibility">Profile Visibility</label>
+        <p>Choose who can see your profile information.</p>
+        <select id="profileVisibility">
+            <option value="everyone">Everyone</option>
+            <option value="only-me">Only Me</option>
+        </select>
+    </div>
+
+    <div class="setting">
+        <label for="onlineStatus">Online Status</label>
+        <p>Choose whether to show when you are online.</p>
+        <select id="onlineStatus">
+            <option value="show">Show</option>
+            <option value="hide">Hide</option>
+        </select>
+    </div>
+
+    <p class="section-title">MESSAGES AND READ RECEIPTS</p>
+
+    <div class="setting">
+        <label for="messagePrivacy">Who Can Message Me?</label>
+        <p>Choose who is allowed to send you messages.</p>
+        <select id="messagePrivacy">
+            <option value="everyone">Everyone</option>
+            <option value="nobody">Nobody</option>
+        </select>
+    </div>
+
+    <div class="setting">
+        <label for="readReceipts">Read Receipts</label>
+        <p>Choose whether others can know when you read their messages.</p>
+        <select id="readReceipts">
+            <option value="on">On</option>
+            <option value="off">Off</option>
+        </select>
+    </div>
+
+    <button onclick="savePrivacySettings()">Save Privacy Settings</button>
+
+</div>
+
+  
+<script>
+// SAVE PRIVACY SETTINGS
+function savePrivacySettings(){
+
+    const privacy = {
+        profileVisibility: document.getElementById("profileVisibility").value,
+        onlineStatus: document.getElementById("onlineStatus").value,
+        messagePrivacy: document.getElementById("messagePrivacy").value,
+        readReceipts: document.getElementById("readReceipts").value
+    };
+
+    localStorage.setItem(
+        "enuguPrivacySettings",
+        JSON.stringify(privacy)
+    );
+
+    alert("Privacy settings saved successfully!");
+}
+
+// LOAD SAVED PRIVACY SETTINGS
+function loadPrivacySettings(){
+
+    const saved = JSON.parse(
+        localStorage.getItem("enuguPrivacySettings")
+    );
+
+    if(!saved) return;
+
+    document.getElementById("profileVisibility").value = saved.profileVisibility;
+    document.getElementById("onlineStatus").value = saved.onlineStatus;
+    document.getElementById("messagePrivacy").value = saved.messagePrivacy;
+    document.getElementById("readReceipts").value = saved.readReceipts;
+}
+
+loadPrivacySettings();
+</script>
+
+</body>
+</html>
