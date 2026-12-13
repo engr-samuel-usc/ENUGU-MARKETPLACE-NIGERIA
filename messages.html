@@ -245,10 +245,121 @@ font-family:Arial,sans-serif;
 font-size:25px;
 color:#8290a0;
   }
+  /* VOICE AND VIDEO CALL BUTTONS */
+
+.call-button{
+    width:40px;
+    height:40px;
+    border:none;
+    border-radius:50%;
+    background:#eaf2fc;
+    color:#0756B5;
+    font-size:23px;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    cursor:pointer;
+    flex-shrink:0;
+}
+
+.call-button:active{
+    background:#d4e5fa;
+    transform:scale(.94);
+  }
   #fullImage.zoomed{
     transform:scale(2);
     cursor:zoom-out;
   }
+  
+/* CALL SCREEN DESIGN */
+
+.call-screen{
+    display:none;
+    position:fixed;
+    inset:0;
+    z-index:9999;
+    background:#0756B5;
+    color:#ffffff;
+    flex-direction:column;
+    align-items:center;
+    justify-content:space-between;
+    padding:35px 20px;
+    font-family:Arial,sans-serif;
+}
+
+.call-top{
+    font-size:18px;
+    font-weight:bold;
+    letter-spacing:1px;
+}
+
+.call-profile{
+    text-align:center;
+}
+
+.call-avatar{
+    width:120px;
+    height:120px;
+    border-radius:50%;
+    background:#ffffff;
+    color:#0756B5;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    font-size:65px;
+    margin:0 auto 25px;
+}
+
+.call-profile h2{
+    font-size:27px;
+    margin-bottom:12px;
+}
+
+.call-profile p{
+    font-size:17px;
+    margin-bottom:12px;
+}
+
+.call-type{
+    font-size:14px;
+    opacity:.85;
+}
+
+.call-controls{
+    text-align:center;
+}
+
+.end-call-button{
+    width:70px;
+    height:70px;
+    border:none;
+    border-radius:50%;
+    background:#e53935;
+    color:white;
+    font-size:30px;
+    transform:rotate(135deg);
+    cursor:pointer;
+}
+
+.call-controls p{
+    margin-top:12px;
+    font-size:14px;
+}
+
+/* LIVE CAMERA PREVIEW */
+
+#localVideo{
+    display:none;
+    width:100%;
+    max-width:350px;
+    height:220px;
+    object-fit:cover;
+    background:#172033;
+    border:3px solid white;
+    border-radius:18px;
+    margin:20px auto;
+}
+
 </style>
 </head>
 
@@ -261,23 +372,33 @@ color:#8290a0;
 
 <div class="chat-container">
 
+
 <div class="chat-header">
 
-<a href="inbox.html" class="back-button">‹</a>
+    <a href="inbox.html" class="back-button">‹</a>
 
-<button class="profile-open" type="button" onclick="openContactProfile()">
+    <button class="profile-open" type="button" onclick="openContactProfile()">
 
-<div class="avatar" id="contactAvatar">👤</div>
+        <div class="avatar" id="contactAvatar">👤</div>
 
-<div class="contact-details">
-<div class="chat-name" id="contactName">Marketplace Chat</div>
-<div class="chat-status">● View profile</div>
+        <div class="contact-details">
+            <div class="chat-name" id="contactName">Marketplace Chat</div>
+            <div class="chat-status">● View profile</div>
+        </div>
+
+    </button>
+
+    <button class="call-button" type="button"
+    onclick="startCall('voice')" title="Voice call">
+        ☎
+    </button>
+
+    <button class="call-button" type="button"
+    onclick="startCall('video')" title="Video call">
+        ▣
+    </button>
+
 </div>
-
-<span class="profile-arrow">›</span>
-
-</button>
-
 </div>
 
 <div class="messages" id="messages">
@@ -287,7 +408,7 @@ color:#8290a0;
 <strong>Welcome to ENUGU MARKETPLACE</strong>
 <p>Send messages, pictures and voice notes.</p>
 </div>
-</div>
+</>
 
 <div class="recording-status" id="recordingStatus">
 🔴 Recording voice note... Tap microphone to stop.
@@ -1431,6 +1552,74 @@ function closeImageViewer(){
 
     document.getElementById("fullImage").src = "";
 }
+  let localStream = null;
+  
+
+async function startCall(type){
+
+    const callScreen = document.getElementById("callScreen");
+    const video = document.getElementById("localVideo");
+
+    const contactName = document.getElementById("contactName").textContent;
+    const contactAvatar = document.getElementById("contactAvatar").textContent;
+
+    document.getElementById("callContactName").textContent = contactName;
+    document.getElementById("callAvatar").textContent = contactAvatar;
+
+    document.getElementById("callType").textContent =
+        type === "video" ? "Video Call" : "Voice Call";
+
+    document.getElementById("callStatus").textContent = "Calling...";
+
+    callScreen.style.display = "flex";
+
+    video.style.display = "none";
+
+    if(type === "video"){
+
+        try{
+
+            localStream = await navigator.mediaDevices.getUserMedia({
+                video:true,
+                audio:false
+            });
+
+            video.srcObject = localStream;
+            video.style.display = "block";
+
+        }catch(error){
+
+            alert("Camera access failed. Please allow camera permission.");
+
+        }
+
+    }
+
+}
+
+
+
+function endCall(){
+
+    const callScreen = document.getElementById("callScreen");
+    const video = document.getElementById("localVideo");
+
+    if(localStream){
+
+        localStream.getTracks().forEach(track => track.stop());
+
+        localStream = null;
+
+    }
+
+    video.srcObject = null;
+    video.style.display = "none";
+
+    callScreen.style.display = "none";
+
+}
+
+
 </script>
 
   <!-- FULL SCREEN IMAGE VIEWER -->
@@ -1469,5 +1658,44 @@ function closeImageViewer(){
         cursor:zoom-in;
      ">
 </div>
+  
+<!-- ENUGU MARKETPLACE CALL SCREEN -->
+
+<div class="call-screen" id="callScreen">
+
+    <div class="call-top">
+        ENUGU MARKETPLACE
+    </div>
+
+  
+<video id="localVideo" autoplay playsinline muted></video>
+
+    <div class="call-profile">
+
+        <div class="call-avatar" id="callAvatar">👤</div>
+
+        <h2 id="callContactName">Contact Name</h2>
+
+        <p id="callStatus">Calling...</p>
+
+        <div class="call-type" id="callType">
+            Voice Call
+        </div>
+
+    </div>
+
+    <div class="call-controls">
+
+        <button class="end-call-button" type="button"
+        onclick="endCall()">
+            ☎
+        </button>
+
+        <p>End call</p>
+
+    </div>
+
+</div>
+
 </body>
 </html>
