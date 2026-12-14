@@ -21,12 +21,15 @@ body{
 }
 
 .chat-container{
+    width:100%;
     max-width:650px;
     height:100vh;
+    height:100dvh;
     margin:auto;
     background:white;
     display:flex;
     flex-direction:column;
+    overflow:hidden;
 }
 
 header{
@@ -80,6 +83,7 @@ header{
 
 .messages{
     flex:1;
+    min-height:0;
     padding:15px;
     overflow-y:auto;
     background:#f4f7fb;
@@ -118,10 +122,13 @@ header{
 
 .composer{
     display:flex;
+    flex-shrink:0;
     gap:8px;
     padding:12px;
     border-top:1px solid #e2e6ed;
     background:white;
+    position:sticky;
+    bottom:0;
 }
 
 .composer textarea{
