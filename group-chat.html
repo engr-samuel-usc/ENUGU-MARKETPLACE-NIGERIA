@@ -1,0 +1,349 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Group Chat | ENUGU MARKETPLACE</title>
+
+<style>
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+}
+
+body{
+    font-family:Arial,sans-serif;
+    background:#f4f7fb;
+    color:#172033;
+}
+
+.chat-container{
+    max-width:650px;
+    height:100vh;
+    margin:auto;
+    background:white;
+    display:flex;
+    flex-direction:column;
+}
+
+header{
+    background:#0756B5;
+    color:white;
+    padding:13px;
+    display:flex;
+    align-items:center;
+    gap:12px;
+}
+
+.back-btn{
+    color:white;
+    text-decoration:none;
+    font-size:25px;
+}
+
+.group-photo{
+    width:43px;
+    height:43px;
+    border-radius:50%;
+    background:white;
+    color:#0756B5;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    overflow:hidden;
+    font-size:22px;
+    flex-shrink:0;
+}
+
+.group-photo img{
+    width:100%;
+    height:100%;
+    object-fit:cover;
+}
+
+.group-info{
+    flex:1;
+}
+
+.group-info h3{
+    font-size:16px;
+}
+
+.group-info p{
+    font-size:12px;
+    margin-top:4px;
+    opacity:.85;
+}
+
+.messages{
+    flex:1;
+    padding:15px;
+    overflow-y:auto;
+    background:#f4f7fb;
+}
+
+.message{
+    max-width:80%;
+    width:fit-content;
+    background:white;
+    padding:11px 13px;
+    border-radius:12px;
+    margin-bottom:12px;
+    box-shadow:0 1px 3px rgba(0,0,0,.08);
+    overflow-wrap:anywhere;
+}
+
+.message.mine{
+    margin-left:auto;
+    background:#dcecff;
+}
+
+.message small{
+    display:block;
+    color:#777;
+    font-size:10px;
+    margin-top:6px;
+    text-align:right;
+}
+
+.sender{
+    color:#0756B5;
+    font-size:12px;
+    font-weight:bold;
+    margin-bottom:5px;
+}
+
+.composer{
+    display:flex;
+    gap:8px;
+    padding:12px;
+    border-top:1px solid #e2e6ed;
+    background:white;
+}
+
+.composer textarea{
+    flex:1;
+    resize:none;
+    height:45px;
+    padding:12px;
+    border:1px solid #d5dce6;
+    border-radius:22px;
+    outline:none;
+    font-family:Arial;
+}
+
+.composer button{
+    width:46px;
+    height:46px;
+    border:none;
+    border-radius:50%;
+    background:#0756B5;
+    color:white;
+    font-size:20px;
+    cursor:pointer;
+}
+</style>
+</head>
+
+<body>
+
+<div class="chat-container">
+
+    <header>
+
+        <a href="inbox.html" class="back-btn">←</a>
+
+        <div class="group-photo" id="groupPhoto">
+            👥
+        </div>
+
+        <div class="group-info">
+            <h3 id="groupName">Group Chat</h3>
+            <p id="memberCount">Group members</p>
+          <button
+               type="button"
+               onclick="showGroupMembers()"
+               style="background:white;color:#0756B5;border:none;padding:9px;border-radius:8px;font-weight:bold;">
+               Members
+          </button>
+        </div>
+
+    </header>
+
+    <div class="messages" id="messages">
+
+        <p style="text-align:center;color:#888;font-size:13px;">
+            Welcome to your group chat!
+        </p>
+
+    </div>
+
+    <div class="composer">
+
+        <textarea
+            id="messageInput"
+            placeholder="Type a message..."
+        ></textarea>
+
+        <button type="button" id="sendButton">➤</button>
+
+    </div>
+
+</div>
+
+  <script>
+
+/* LOAD GROUP INFORMATION */
+
+const params = new URLSearchParams(window.location.search);
+
+const groupId = params.get("group");
+
+const groups = JSON.parse(
+    localStorage.getItem("enuguGroups") || "[]"
+);
+
+const currentGroup = groups.find(function(group){
+    return group.id === groupId;
+});
+
+if(!currentGroup){
+
+    alert("Group not found!");
+
+    window.location.href = "inbox.html";
+
+}else{
+
+    document.getElementById("groupName").textContent =
+        currentGroup.name;
+
+    document.getElementById("memberCount").textContent =
+        currentGroup.members.length + " members";
+
+    if(currentGroup.picture){
+
+        document.getElementById("groupPhoto").innerHTML =
+            `<img src="${currentGroup.picture}" alt="Group picture">`;
+
+    }
+
+}
+/* GROUP MESSAGE SYSTEM */
+
+const messageInput = document.getElementById("messageInput");
+const messagesArea = document.getElementById("messages");
+
+const storageKey = "enuguGroupMessages_" + groupId;
+
+function loadGroupMessages(){
+
+    const savedMessages = JSON.parse(
+        localStorage.getItem(storageKey) || "[]"
+    );
+
+    messagesArea.innerHTML = "";
+
+    savedMessages.forEach(function(message){
+
+        const bubble = document.createElement("div");
+
+        bubble.className = "message mine";
+
+        const sender = document.createElement("div");
+        sender.className = "sender";
+        sender.textContent = "You";
+
+        const content = document.createElement("div");
+        content.textContent = message.text;
+
+        const time = document.createElement("small");
+        time.textContent = message.time;
+
+        bubble.appendChild(sender);
+        bubble.appendChild(content);
+        bubble.appendChild(time);
+
+        messagesArea.appendChild(bubble);
+
+    });
+
+    messagesArea.scrollTop = messagesArea.scrollHeight;
+
+}
+
+function sendGroupMessage(){
+
+    const text = messageInput.value.trim();
+
+    if(!text) return;
+
+    const savedMessages = JSON.parse(
+        localStorage.getItem(storageKey) || "[]"
+    );
+
+    savedMessages.push({
+
+        text:text,
+
+        time:new Date().toLocaleTimeString("en-US",{
+            hour:"numeric",
+            minute:"2-digit",
+            hour12:true
+        })
+
+    });
+
+    localStorage.setItem(
+        storageKey,
+        JSON.stringify(savedMessages)
+    );
+
+    messageInput.value = "";
+
+    loadGroupMessages();
+
+}
+
+document.getElementById("sendButton").addEventListener(
+    "click",
+    sendGroupMessage
+);
+
+loadGroupMessages();
+    /* REFRESH GROUP MESSAGES */
+
+setInterval(function(){
+
+    loadGroupMessages();
+
+}, 3000);
+    /* SHOW GROUP MEMBERS */
+
+function showGroupMembers(){
+
+    const contactNames = {
+        amaka: "Amaka Okafor",
+        david: "David Eze",
+        grace: "Grace Nwankwo",
+        samuel: "Samuel Obi"
+    };
+
+    let memberText = "GROUP MEMBERS\n\n";
+
+    currentGroup.members.forEach(function(member, index){
+
+        memberText += (index + 1) + ". " +
+            (contactNames[member] || member) + "\n";
+
+    });
+
+    alert(memberText);
+
+    }
+  </script>
+</body>
+</html>
