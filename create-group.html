@@ -1,0 +1,289 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Create Group | ENUGU MARKETPLACE</title>
+
+<style>
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+}
+
+body{
+    font-family:Arial,sans-serif;
+    background:#f4f7fb;
+    color:#172033;
+}
+
+header{
+    background:#0756B5;
+    color:white;
+    padding:18px;
+    display:flex;
+    align-items:center;
+    gap:15px;
+}
+
+header a{
+    color:white;
+    text-decoration:none;
+    font-size:22px;
+}
+
+header h2{
+    font-size:19px;
+}
+
+.container{
+    max-width:550px;
+    margin:25px auto;
+    padding:18px;
+}
+
+.group-photo{
+    text-align:center;
+    margin-bottom:25px;
+}
+
+.photo-circle{
+    width:110px;
+    height:110px;
+    border-radius:50%;
+    background:#e1edfb;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    margin:auto;
+    overflow:hidden;
+    font-size:40px;
+    color:#0756B5;
+}
+
+.photo-circle img{
+    width:100%;
+    height:100%;
+    object-fit:cover;
+}
+
+.group-photo label{
+    display:block;
+    color:#0756B5;
+    margin-top:12px;
+    cursor:pointer;
+    font-weight:bold;
+}
+
+input[type="file"]{
+    display:none;
+}
+
+.form-group{
+    margin-bottom:22px;
+}
+
+.form-group label{
+    display:block;
+    margin-bottom:9px;
+    font-weight:bold;
+}
+
+.form-group input{
+    width:100%;
+    padding:14px;
+    border:1px solid #d4dce8;
+    border-radius:9px;
+    font-size:15px;
+    outline:none;
+}
+
+.form-group input:focus{
+    border-color:#0756B5;
+}
+
+.section-title{
+    margin:25px 0 15px;
+    font-size:17px;
+}
+
+.create-btn{
+    width:100%;
+    padding:15px;
+    border:none;
+    border-radius:9px;
+    background:#0756B5;
+    color:white;
+    font-size:16px;
+    font-weight:bold;
+    cursor:pointer;
+}
+  /* GROUP CONTACT SELECTION */
+
+.contact-option{
+    display:flex;
+    align-items:center;
+    gap:13px;
+    padding:15px;
+    margin-bottom:10px;
+    background:white;
+    border:1px solid #e0e6ef;
+    border-radius:10px;
+    cursor:pointer;
+}
+
+.contact-option input{
+    width:19px;
+    height:19px;
+    accent-color:#0756B5;
+}
+
+.contact-option span{
+    font-size:15px;
+  }
+  
+</style>
+</head>
+
+<body>
+
+<header>
+    <a href="inbox.html">←</a>
+    <h2>Create New Group</h2>
+</header>
+
+<div class="container">
+
+    <div class="group-photo">
+
+        <div class="photo-circle" id="photoPreview">
+            👥
+        </div>
+
+        <label for="groupPhoto">
+            Add Group Picture
+        </label>
+
+        <input
+            type="file"
+            id="groupPhoto"
+            accept="image/*"
+        >
+
+    </div>
+
+    <div class="form-group">
+
+        <label for="groupName">Group Name</label>
+
+        <input
+            type="text"
+            id="groupName"
+            placeholder="Enter group name"
+        >
+
+    </div>
+
+    <h3 class="section-title">Add Group Members</h3>
+
+   <div id="contactList">
+
+    <label class="contact-option">
+        <input type="checkbox" value="amaka">
+        <span>👩 Amaka Okafor</span>
+    </label>
+
+    <label class="contact-option">
+        <input type="checkbox" value="david">
+        <span>👨 David Eze</span>
+    </label>
+
+    <label class="contact-option">
+        <input type="checkbox" value="grace">
+        <span>👩‍🦱 Grace Nwankwo</span>
+    </label>
+
+    <label class="contact-option">
+        <input type="checkbox" value="samuel">
+        <span>🧑 Samuel Obi</span>
+    </label>
+
+   </div>
+
+    <button class="create-btn" type="button">
+        Create Group
+    </button>
+
+</d>
+
+  <script>
+
+/* GROUP PICTURE PREVIEW */
+
+document.getElementById("groupPhoto").addEventListener("change", function(){
+
+    const file = this.files[0];
+
+    if(!file) return;
+
+    const reader = new FileReader();
+
+    reader.onload = function(event){
+
+        document.getElementById("photoPreview").innerHTML =
+            `<img src="${event.target.result}" alt="Group picture">`;
+
+    };
+
+    reader.readAsDataURL(file);
+
+});
+/* SAVE NEW GROUP */
+
+document.querySelector(".create-btn").addEventListener("click", function(){
+
+    const groupName = document.getElementById("groupName").value.trim();
+
+    const selectedMembers = Array.from(
+        document.querySelectorAll("#contactList input:checked")
+    ).map(input => input.value);
+
+    if(!groupName){
+        alert("Please enter a group name.");
+        return;
+    }
+
+    if(selectedMembers.length < 1){
+        alert("Please select at least one group member.");
+        return;
+    }
+
+    const photo = document.querySelector("#photoPreview img");
+
+    const newGroup = {
+        id: "group_" + Date.now(),
+        name: groupName,
+        members: selectedMembers,
+        picture: photo ? photo.src : "",
+        createdAt: new Date().toISOString()
+    };
+
+    let groups = JSON.parse(
+        localStorage.getItem("enuguGroups") || "[]"
+    );
+
+    groups.push(newGroup);
+
+    localStorage.setItem("enuguGroups", JSON.stringify(groups));
+
+    alert("Group created successfully!");
+
+    window.location.href = "inbox.html";
+
+});
+  </script>
+</body>
+</html>

@@ -195,6 +195,21 @@ textarea {
 
 <body>
 
+  
+<script>
+/* CHECK MEMBER REGISTRATION */
+
+const registeredMember = localStorage.getItem("enuguMyProfile");
+
+if(!registeredMember){
+
+    alert("Please create your free account before you start selling.");
+
+    window.location.href = "register.html";
+
+}
+</script>
+
 <header>
     <div class="header-top">
         <div class="logo">🛍️ ENUGU MARKETPLACE</div>
@@ -317,13 +332,30 @@ textarea {
 <nav class="bottom-nav">
     <a href="index.html"><span>🏠</span>Home</a>
     <a href="categories.html"><span>📂</span>Categories</a>
-    <a href="sell.html"><span>➕</span>Sell</a>
+    <a href="sell.html" onclick="return checkSellAccess(event)">
+    <span>➕</span>Sell
+    </a>
     <a href="messages.html"><span>💬</span>Messages</a>
     <a href="profile.html"><span>👤</span>Profile</a>
 </nav>
 
 <script>
 const imageInput = document.getElementById("images");
+  function checkSellAccess(event){
+
+    const member = localStorage.getItem("enuguMyProfile");
+
+    if(!member){
+
+        event.preventDefault();
+
+        window.location.href = "register.html";
+
+        return false;
+    }
+
+    return true;
+  }
 const imagePreview = document.getElementById("imagePreview");
 
 let selectedImages = [];

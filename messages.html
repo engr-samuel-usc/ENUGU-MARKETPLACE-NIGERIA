@@ -293,6 +293,18 @@ color:#8290a0;
     letter-spacing:1px;
 }
 
+.minimize-call-button{
+    width:38px;
+    height:38px;
+    border:none;
+    border-radius:50%;
+    background:white;
+    color:#0756B5;
+    font-size:27px;
+    font-weight:bold;
+    cursor:pointer;
+}
+
 .call-profile{
     text-align:center;
 }
@@ -360,6 +372,33 @@ color:#8290a0;
     margin:20px auto;
 }
 
+/* MINIMIZED CALL BAR */
+
+.mini-call-bar{
+    display:none;
+    position:fixed;
+    bottom:85px;
+    left:10px;
+    right:10px;
+    z-index:10000;
+    background:#0756B5;
+    color:white;
+    padding:13px;
+    border-radius:12px;
+    align-items:center;
+    justify-content:space-between;
+    box-shadow:0 3px 12px rgba(0,0,0,.25);
+}
+
+.mini-call-bar button{
+    background:white;
+    color:#0756B5;
+    border:none;
+    padding:9px 13px;
+    border-radius:8px;
+    font-weight:bold;
+}
+
 </style>
 </head>
 
@@ -399,7 +438,6 @@ color:#8290a0;
     </button>
 
 </div>
-</div>
 
 <div class="messages" id="messages">
 <div class="date-label">TODAY</div>
@@ -408,7 +446,7 @@ color:#8290a0;
 <strong>Welcome to ENUGU MARKETPLACE</strong>
 <p>Send messages, pictures and voice notes.</p>
 </div>
-</>
+</div>
 
 <div class="recording-status" id="recordingStatus">
 🔴 Recording voice note... Tap microphone to stop.
@@ -1620,6 +1658,22 @@ function endCall(){
 }
 
 
+function minimizeCall(){
+
+    document.getElementById("callScreen").style.display = "none";
+
+    document.getElementById("miniCallBar").style.display = "flex";
+
+}
+
+function restoreCall(){
+
+    document.getElementById("miniCallBar").style.display = "none";
+
+    document.getElementById("callScreen").style.display = "flex";
+
+}
+
 </script>
 
   <!-- FULL SCREEN IMAGE VIEWER -->
@@ -1663,9 +1717,18 @@ function endCall(){
 
 <div class="call-screen" id="callScreen">
 
-    <div class="call-top">
-        ENUGU MARKETPLACE
-    </div>
+    
+<div class="call-top">
+
+    <span>ENUGU MARKETPLACE</span>
+
+    <button class="minimize-call-button"
+    type="button" onclick="minimizeCall()">
+        −
+    </button>
+
+</div>
+
 
   
 <video id="localVideo" autoplay playsinline muted></video>
@@ -1683,6 +1746,19 @@ function endCall(){
         </div>
 
     </div>
+  
+<!-- MINIMIZED CALL BAR -->
+
+<div class="mini-call-bar" id="miniCallBar">
+
+    <span>📹 Call in progress</span>
+
+    <button type="button" onclick="restoreCall()">
+        Return to call
+    </button>
+
+</div>
+
 
     <div class="call-controls">
 
